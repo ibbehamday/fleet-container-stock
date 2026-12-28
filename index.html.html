@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Fleet Container Stock</title>
+
+  <!-- Fonts: Outfit (Modern Sans) & JetBrains Mono (Codes & Tabular Numerics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    /* =====================================================================
+       THEME SYSTEM — Dual Calm Futuristic Dark & Eye-Friendly Light Themes
+       ===================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #0c141e;
+      --bg-glow-1: rgba(56, 189, 248, 0.11);
+      --bg-glow-2: rgba(16, 185, 129, 0.08);
+      --bg-grid: rgba(148, 179, 204, 0.045);
+
+      --card-bg: rgba(17, 27, 40, 0.80);
+      --card-solid: #111b28;
+      --card-elevated: rgba(24, 37, 54, 0.96);
+      --card-hover: rgba(30, 46, 67, 0.72);
+      --border-subtle: rgba(148, 179, 204, 0.15);
+      --border-strong: rgba(148, 179, 204, 0.28);
+
+      --text-primary: #e6eef5;
+      --text-secondary: #94a8be;
+      --text-muted: #647b93;
+
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+
+      --add-bg: #10b981;
+      --add-bg-hover: #059669;
+      --add-soft: rgba(16, 185, 129, 0.14);
+      --add-text: #34d399;
+      --add-border: rgba(16, 185, 129, 0.35);
+
+      --minus-bg: #f43f5e;
+      --minus-bg-hover: #e11d48;
+      --minus-soft: rgba(244, 63, 94, 0.14);
+      --minus-text: #fb7185;
+      --minus-border: rgba(244, 63, 94, 0.35);
+
+      /* Row Highlighting */
+      --row-ok-bg: transparent;
+      --row-ok-hover: rgba(56, 189, 248, 0.05);
+
+      --row-low-bg: rgba(245, 158, 11, 0.10);
+      --row-low-hover: rgba(245, 158, 11, 0.16);
+      --row-low-border: #f59e0b;
+      --badge-low-bg: rgba(245, 158, 11, 0.18);
+      --badge-low-text: #fbbf24;
+      --badge-low-border: rgba(245, 158, 11, 0.40);
+
+      --row-out-bg: rgba(239, 68, 68, 0.13);
+      --row-out-hover: rgba(239, 68, 68, 0.20);
+      --row-out-border: #ef4444;
+      --badge-out-bg: rgba(239, 68, 68, 0.22);
+      --badge-out-text: #f87171;
+      --badge-out-border: rgba(239, 68, 68, 0.48);
+
+      --input-bg: rgba(11, 18, 27, 0.72);
+      --mark-bg: rgba(56, 189, 248, 0.28);
+      --mark-text: #e0f2fe;
+      --shadow-card: 0 12px 32px -12px rgba(2, 6, 14, 0.65);
+      --shadow-dropdown: 0 20px 44px -10px rgba(2, 6, 14, 0.80);
+      --scrollbar-thumb: rgba(148, 179, 204, 0.25);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #f1f5f9;
+      --bg-glow-1: rgba(2, 132, 199, 0.08);
+      --bg-glow-2: rgba(5, 150, 105, 0.06);
+      --bg-grid: rgba(15, 23, 42, 0.032);
+
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-solid: #ffffff;
+      --card-elevated: #ffffff;
+      --card-hover: #f8fafc;
+      --border-subtle: #cbd5e1;
+      --border-strong: #94a3b8;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --accent-border: rgba(2, 132, 199, 0.30);
+
+      --add-bg: #059669;
+      --add-bg-hover: #047857;
+      --add-soft: #ecfdf5;
+      --add-text: #047857;
+      --add-border: #a7f3d0;
+
+      --minus-bg: #e11d48;
+      --minus-bg-hover: #be123c;
+      --minus-soft: #fff1f2;
+      --minus-text: #be123c;
+      --minus-border: #fecdd3;
+
+      /* Row Highlighting */
+      --row-ok-bg: transparent;
+      --row-ok-hover: #f1f5f9;
+
+      --row-low-bg: #fef3c7;
+      --row-low-hover: #fde68a;
+      --row-low-border: #d97706;
+      --badge-low-bg: #fde68a;
+      --badge-low-text: #92400e;
+      --badge-low-border: #f59e0b;
+
+      --row-out-bg: #fee2e2;
+      --row-out-hover: #fecaca;
+      --row-out-border: #dc2626;
+      --badge-out-bg: #fecaca;
+      --badge-out-text: #991b1b;
+      --badge-out-border: #ef4444;
+
+      --input-bg: #f8fafc;
+      --mark-bg: rgba(2, 132, 199, 0.18);
+      --mark-text: #0c4a6e;
+      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+      --shadow-dropdown: 0 18px 40px -10px rgba(15, 23, 42, 0.22);
+      --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+    }
+
+    /* Base Styling & Smooth Theme Transition */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 65% 50% at 15% -10%, var(--bg-glow-1), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 88% 10%, var(--bg-glow-2), transparent 65%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+      color: var(--text-primary);
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .surface-input {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.22s ease;
+    }
+    .surface-input::placeholder {
+      color: var(--text-muted);
+    }
+    .surface-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Highlighted search match */
+    mark.match-hl {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    /* Table Row States */
+    .stock-row {
+      border-left: 4px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .stock-row.state-ok {
+      background-color: var(--row-ok-bg);
+    }
+    .stock-row.state-ok:hover {
+      background-color: var(--row-ok-hover);
+    }
+    .stock-row.state-low {
+      background-color: var(--row-low-bg);
+      border-left-color: var(--row-low-border);
+    }
+    .stock-row.state-low:hover {
+      background-color: var(--row-low-hover);
+    }
+    .stock-row.state-out {
+      background-color: var(--row-out-bg);
+      border-left-color: var(--row-out-border);
+    }
+    .stock-row.state-out:hover {
+      background-color: var(--row-out-hover);
+    }
+    .stock-row.row-selected {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    @keyframes rowFlash {
+      0% { box-shadow: inset 0 0 0 2px var(--accent); filter: brightness(1.12); }
+      100% { box-shadow: inset 0 0 0 0 transparent; filter: brightness(1); }
+    }
+    .row-flash {
+      animation: rowFlash 1.1s ease-out;
+    }
+
+    @keyframes panelPulse {
+      0% { box-shadow: 0 0 0 0 var(--accent-border), var(--shadow-card); }
+      50% { box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-card); }
+      100% { box-shadow: 0 0 0 0 transparent, var(--shadow-card); }
+    }
+    .panel-pulse {
+      animation: panelPulse 0.65s ease-out;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-toast {
+      animation: toastIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    /* Strict Desktop vs. Phone Split */
+    #desktop-root {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    #phone-root {
+      display: none;
+    }
+    #phone-preview-modal {
+      display: none;
+    }
+
+    body.force-phone #desktop-root,
+    body.force-phone #desktop-modals-layer {
+      display: none !important;
+    }
+    body.force-phone #phone-root {
+      display: flex !important;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    body.preview-active #phone-preview-modal {
+      display: flex;
+    }
+
+    @media (max-width: 767px) {
+      #desktop-root,
+      #desktop-modals-layer,
+      #phone-preview-modal {
+        display: none !important;
+      }
+      #phone-root {
+        display: flex !important;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+    }
+
+    /* Combobox Dropdown */
+    .combobox-dropdown {
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-dropdown);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .combobox-option {
+      color: var(--text-primary);
+      transition: background-color 0.12s ease;
+    }
+    .combobox-option:hover,
+    .combobox-option.active {
+      background: var(--accent-soft);
+    }
+
+    /* KPI Active Ring */
+    .kpi-card {
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+    .kpi-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-card);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP DASHBOARD (>= 768px)                                          -->
+  <!-- ===================================================================== -->
+  <div id="desktop-root">
+
+    <!-- Top Navigation Bar -->
+    <header class="glass-card sticky top-0 z-30 border-x-0 border-t-0 rounded-none">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
+               style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2.5">
+              <h1 class="text-lg font-bold tracking-tight truncate">Fleet Container Stock</h1>
+              <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full"></span>
+                <span>Demo Mode</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Theme Toggle Pill -->
+          <button type="button" id="desktop-theme-toggle" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
+                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+                  title="Switch Light / Dark theme">
+            <span id="desktop-theme-icon" class="w-4 h-4 flex items-center justify-center"></span>
+            <span id="desktop-theme-label" class="hidden sm:inline">Light</span>
+          </button>
+
+          <!-- Phone View Toggle -->
+          <button type="button" id="btn-open-phone-preview" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
+                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+                  title="Preview exact Phone UI">
+            <svg class="w-4 h-4" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span class="hidden md:inline">Phone View</span>
+          </button>
+
+          <!-- Export CSV -->
+          <button type="button" id="btn-export-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
+                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+                  title="Download CSV report">
+            <svg class="w-4 h-4" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="hidden lg:inline">Export CSV</span>
+          </button>
+
+          <!-- Setup & Deploy -->
+          <button type="button" id="btn-open-setup" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
+                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);">
+            <svg class="w-4 h-4" style="color: var(--add-text);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+            </svg>
+            <span class="hidden sm:inline">Setup & Deploy</span>
+          </button>
+
+          <!-- + New Item -->
+          <button type="button" id="btn-new-item" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white transition shadow-sm cursor-pointer"
+                  style="background: var(--accent);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New Item</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5 flex-1">
+
+      <!-- Dismissible Demo Mode Info Banner -->
+      <div id="demo-banner" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border"
+           style="border-color: var(--accent-border);">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
+          <span class="inline-flex w-6 h-6 rounded-lg items-center justify-center shrink-0"
+                style="background: var(--accent-soft); color: var(--accent);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <span>Running in <strong style="color: var(--text-primary);">Demo Mode</strong> with pre-seeded container stock stored locally in your browser (synced across tabs).</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-banner-connect" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border"
+                  style="background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);">
+            Connect Supabase
+          </button>
+          <button type="button" id="btn-dismiss-banner" class="p-1.5 rounded-lg transition cursor-pointer"
+                  style="color: var(--text-muted);" title="Dismiss notice">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Clickable KPI Summary Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" data-kpi-filter="all" class="kpi-card glass-card rounded-2xl p-4 text-left active">
+          <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Total Stock Types</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-types" class="font-mono-num text-3xl font-bold">0</span>
+            <span class="text-[11px] font-medium" style="color: var(--text-muted);">View all</span>
+          </div>
+        </button>
+
+        <button type="button" data-kpi-filter="healthy" class="kpi-card glass-card rounded-2xl p-4 text-left">
+          <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--add-text);">Total Units</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-units" class="font-mono-num text-3xl font-bold">0</span>
+            <span class="text-[11px] font-medium" style="color: var(--text-muted);">Healthy filter</span>
+          </div>
+        </button>
+
+        <button type="button" data-kpi-filter="low" class="kpi-card glass-card rounded-2xl p-4 text-left"
+                style="border-color: var(--badge-low-border);">
+          <div class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--badge-low-text);">
+            <span class="w-2 h-2 rounded-full" style="background: var(--row-low-border);"></span>
+            Low Stock
+          </div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-low" class="font-mono-num text-3xl font-bold" style="color: var(--badge-low-text);">0</span>
+            <span class="text-[11px] font-medium" style="color: var(--text-muted);">At or below min</span>
+          </div>
+        </button>
+
+        <button type="button" data-kpi-filter="out" class="kpi-card glass-card rounded-2xl p-4 text-left"
+                style="border-color: var(--badge-out-border);">
+          <div class="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--badge-out-text);">
+            <span class="w-2 h-2 rounded-full" style="background: var(--row-out-border);"></span>
+            Out of Stock
+          </div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-out" class="font-mono-num text-3xl font-bold" style="color: var(--badge-out-text);">0</span>
+            <span class="text-[11px] font-medium" style="color: var(--text-muted);">Qty equals 0</span>
+          </div>
+        </button>
+      </section>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT: Stock Table + Recent Activity Log -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- Stock Table Card -->
+          <section class="glass-card rounded-2xl overflow-hidden">
+            <!-- Toolbar -->
+            <div class="p-4 border-b flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+              <div class="relative flex-1 min-w-[210px]">
+                <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input id="table-search" type="text" placeholder="Filter table by code, name, or category..." class="surface-input w-full pl-9 pr-3 py-2 rounded-xl text-sm" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-1" id="table-filter-pills">
+                  <button type="button" data-filter="all" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">All <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
+                  <button type="button" data-filter="healthy" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">Healthy <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
+                  <button type="button" data-filter="low" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">Low <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
+                  <button type="button" data-filter="out" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">Out <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
+                </div>
+
+                <!-- Sort Selector -->
+                <select id="table-sort" class="surface-input px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                  <option value="code">Sort: Code</option>
+                  <option value="name">Sort: Name</option>
+                  <option value="qty-asc">Stock: Low → High</option>
+                  <option value="qty-desc">Stock: High → Low</option>
+                  <option value="status">Sort: Status</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Subtle Legend -->
+            <div class="px-4 py-2 border-b flex flex-wrap items-center justify-between gap-2 text-[11px]"
+                 style="border-color: var(--border-subtle); color: var(--text-muted);">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--add-bg);"></span>Healthy</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--row-low-border);"></span>Low Stock</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--row-out-border);"></span>Out of Stock = 0</span>
+              </div>
+              <span class="hidden sm:inline">Click any row to load into the Stock Update panel</span>
+            </div>
+
+            <!-- Data Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b text-[11px] font-semibold uppercase tracking-wider"
+                      style="border-color: var(--border-subtle); color: var(--text-muted);">
+                    <th class="py-3 pl-4 pr-3">Code</th>
+                    <th class="py-3 px-3">Container Name</th>
+                    <th class="py-3 px-3 text-right">Stock Qty</th>
+                    <th class="py-3 px-3 hidden sm:table-cell w-32">Capacity</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 pl-2 pr-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-table-body" class="divide-y text-sm" style="--tw-divide-opacity: 1;">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div id="table-empty" class="hidden py-12 text-center text-sm" style="color: var(--text-muted);">
+              No container stock items match your current filter.
+            </div>
+          </section>
+
+          <!-- Recent Activity Log Card -->
+          <section class="glass-card rounded-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+              <h2 class="text-sm font-bold tracking-tight">Recent Activity Log</h2>
+              <span class="text-xs" style="color: var(--text-muted);">Live stock movements</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b text-[11px] font-semibold uppercase tracking-wider"
+                      style="border-color: var(--border-subtle); color: var(--text-muted);">
+                    <th class="py-2.5 pl-5 pr-3">Time</th>
+                    <th class="py-2.5 px-3">Container</th>
+                    <th class="py-2.5 px-3 text-right">Delta</th>
+                    <th class="py-2.5 px-3 text-right">New Qty</th>
+                    <th class="py-2.5 px-3 hidden sm:table-cell">Source</th>
+                    <th class="py-2.5 pl-3 pr-5">Note</th>
+                  </tr>
+                </thead>
+                <tbody id="activity-tbody" class="text-xs">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+            <div id="activity-empty" class="hidden py-8 text-center text-xs" style="color: var(--text-muted);">
+              No stock movements recorded yet. Use the Stock Update panel to add or deduct units.
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: Sticky Stock Add & Minus Panel -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-[84px]">
+          <div id="desktop-form-mount"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PHONE-ONLY VIEW (< 768px or ?mode=phone)                              -->
+  <!-- Strictly NO quantities, KPIs, tables, or stock status indicators!     -->
+  <!-- ===================================================================== -->
+  <div id="phone-root">
+    <!-- Minimal Phone Top Bar -->
+    <header class="glass-card border-x-0 border-t-0 rounded-none sticky top-0 z-20">
+      <div class="px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center border"
+               style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-tight">Fleet Container Stock</span>
+        </div>
+        <button type="button" id="phone-theme-toggle" class="w-10 h-10 rounded-xl flex items-center justify-center border cursor-pointer transition"
+                style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+                aria-label="Toggle light or dark theme">
+          <span id="phone-theme-icon" class="w-4 h-4 flex items-center justify-center"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Phone Form Mount -->
+    <main class="flex-1 flex items-center justify-center p-4">
+      <div class="w-full max-w-[440px]" id="phone-form-mount"></div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP PHONE PREVIEW MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="phone-preview-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex-col items-center justify-center p-4 sm:p-6">
+    <div class="mb-4 flex items-center gap-3 flex-wrap justify-center">
+      <span class="text-xs font-medium text-white/90 tracking-wide">Phone View Preview — Only Add / Minus Form Visible</span>
+      <button type="button" id="btn-close-phone-preview" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-900 hover:bg-slate-200 cursor-pointer shadow transition">
+        Exit Phone View
+      </button>
+    </div>
+
+    <div class="w-[390px] max-w-full h-[760px] max-h-[84vh] rounded-[42px] border-[10px] border-slate-900 shadow-2xl overflow-hidden flex flex-col"
+         style="background: var(--bg-base);">
+      <!-- Phone Notch -->
+      <div class="w-28 h-5 bg-slate-900 rounded-b-2xl mx-auto shrink-0"></div>
+      <!-- Minimal Phone Header inside Preview -->
+      <div class="px-4 h-12 flex items-center justify-between border-b shrink-0" style="border-color: var(--border-subtle);">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center border"
+               style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <span class="font-bold text-xs tracking-tight">Fleet Container Stock</span>
+        </div>
+        <button type="button" id="preview-theme-toggle" class="w-8 h-8 rounded-lg flex items-center justify-center border cursor-pointer"
+                style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+                aria-label="Toggle theme">
+          <span id="preview-theme-icon" class="w-3.5 h-3.5 flex items-center justify-center"></span>
+        </button>
+      </div>
+      <!-- Exact Phone Form Mount -->
+      <div class="flex-1 overflow-y-auto p-4 flex items-center justify-center">
+        <div class="w-full" id="preview-form-mount"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP MODALS LAYER                                                  -->
+  <!-- ===================================================================== -->
+  <div id="desktop-modals-layer">
+
+    <!-- MODAL: Add / Edit Stock Item -->
+    <div id="item-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+      <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden" style="background: var(--card-elevated);">
+        <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+          <h3 id="item-modal-title" class="text-base font-bold">New Container Stock Item</h3>
+          <button type="button" data-close-modal="item-modal" class="p-1.5 rounded-lg cursor-pointer" style="color: var(--text-muted);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <form id="item-form" class="p-5 space-y-4">
+          <input type="hidden" id="item-edit-id" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Code *</label>
+              <input id="item-code" type="text" required placeholder="e.g. 20GP-STD" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Category</label>
+              <select id="item-category" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm">
+                <option value="Dry">Dry</option>
+                <option value="Reefer">Reefer</option>
+                <option value="Specialty">Specialty</option>
+                <option value="Tank">Tank</option>
+                <option value="Compact">Compact</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Container Name *</label>
+            <input id="item-name" type="text" required placeholder="e.g. 20ft Standard Dry Container" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Quantity</label>
+              <input id="item-qty" type="number" min="0" step="1" required value="0" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Low Stock Alert</label>
+              <input id="item-low" type="number" min="0" step="1" required value="5" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+            </div>
+          </div>
+          <div id="item-form-error" class="hidden text-xs font-semibold rounded-xl px-3 py-2 border"
+               style="background: var(--row-out-bg); color: var(--badge-out-text); border-color: var(--badge-out-border);"></div>
+          <div class="pt-2 flex items-center justify-end gap-2">
+            <button type="button" data-close-modal="item-modal" class="px-4 py-2.5 rounded-xl text-xs font-semibold border cursor-pointer"
+                    style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+                    style="background: var(--accent);">Save Item</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: Confirm Dialog (Delete Item / Reset Demo Data) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+      <div class="glass-card rounded-2xl w-full max-w-sm p-5 space-y-4" style="background: var(--card-elevated);">
+        <div>
+          <h3 id="confirm-title" class="text-base font-bold">Confirm Action</h3>
+          <p id="confirm-message" class="text-sm mt-1" style="color: var(--text-secondary);">Are you sure?</p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="confirm-modal" class="px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
+                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Cancel</button>
+          <button type="button" id="btn-confirm-ok" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
+                  style="background: var(--minus-bg);">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Tabbed Setup & Deploy (Connection | SQL Schema | GitHub & Netlify) -->
+    <div id="setup-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+      <div class="glass-card rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden" style="background: var(--card-elevated);">
+        <div class="px-5 py-4 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-subtle);">
+          <div>
+            <h3 class="text-base font-bold">Supabase Setup & Deployment</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Connect live cloud sync or deploy via GitHub & Netlify.</p>
+          </div>
+          <button type="button" data-close-modal="setup-modal" class="p-1.5 rounded-lg cursor-pointer" style="color: var(--text-muted);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="px-5 pt-3 border-b flex items-center gap-2 shrink-0" style="border-color: var(--border-subtle);">
+          <button type="button" data-tab="conn" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition">1. Connection</button>
+          <button type="button" data-tab="sql" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition">2. SQL Schema</button>
+          <button type="button" data-tab="deploy" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition">3. GitHub & Netlify</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="p-5 overflow-y-auto flex-1 space-y-4">
+          <!-- Tab 1: Connection -->
+          <div id="tab-conn" class="setup-panel space-y-4">
+            <div class="flex items-center justify-between rounded-xl px-3.5 py-2.5 border" style="background: var(--input-bg); border-color: var(--border-subtle);">
+              <span class="text-xs font-semibold" style="color: var(--text-secondary);">Current Status</span>
+              <span id="modal-conn-status" class="text-xs font-bold">Demo Mode (localStorage)</span>
+            </div>
+
+            <form id="supabase-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Supabase Project URL</label>
+                <input id="sb-url" type="url" placeholder="https://xxxxxxxx.supabase.co" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Supabase Anon Public Key</label>
+                <input id="sb-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+              </div>
+              <div id="sb-error" class="hidden text-xs font-semibold rounded-xl px-3 py-2 border"
+                   style="background: var(--row-out-bg); color: var(--badge-out-text); border-color: var(--badge-out-border);"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btn-sb-disconnect" class="px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
+                          style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Back to Demo Mode</button>
+                  <button type="button" id="btn-reset-demo" class="px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
+                          style="background: var(--minus-soft); border-color: var(--minus-border); color: var(--minus-text);">Reset Demo Data</button>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+                        style="background: var(--add-bg);">Test & Connect</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab 2: SQL Schema -->
+          <div id="tab-sql" class="setup-panel hidden space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs" style="color: var(--text-secondary);">Run this once in your Supabase Dashboard → <strong>SQL Editor</strong>.</p>
+              <button type="button" id="btn-copy-sql" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer shrink-0"
+                      style="background: var(--accent);">Copy SQL</button>
+            </div>
+            <pre id="sql-schema-code" class="surface-input p-3.5 rounded-xl text-[11px] font-mono-num overflow-x-auto leading-relaxed whitespace-pre">-- Fleet Container Stock Schema (Supabase PostgreSQL)
+create table if not exists stock_items (
+  id uuid primary key default gen_random_uuid(),
+  code text unique not null,
+  name text not null,
+  category text not null default 'Dry',
+  quantity int not null default 0 check (quantity >= 0),
+  low_threshold int not null default 5 check (low_threshold >= 0),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists stock_logs (
+  id uuid primary key default gen_random_uuid(),
+  stock_item_id uuid references stock_items(id) on delete set null,
+  item_code text not null,
+  item_name text not null,
+  delta int not null,
+  new_quantity int not null,
+  source text not null default 'Desktop',
+  note text,
+  created_at timestamptz not null default now()
+);
+
+-- Atomic RPC preventing negative stock race conditions
+create or replace function adjust_stock(
+  p_item_id uuid,
+  p_delta int,
+  p_note text default '',
+  p_source text default 'Desktop'
+) returns stock_items
+language plpgsql
+security definer
+as $$
+declare
+  v_item stock_items;
+  v_next int;
+begin
+  select * into v_item from stock_items where id = p_item_id for update;
+  if not found then
+    raise exception 'Stock item not found';
+  end if;
+
+  v_next := v_item.quantity + p_delta;
+  if v_next < 0 then
+    raise exception 'INSUFFICIENT_STOCK';
+  end if;
+
+  update stock_items
+  set quantity = v_next, updated_at = now()
+  where id = p_item_id
+  returning * into v_item;
+
+  insert into stock_logs(stock_item_id, item_code, item_name, delta, new_quantity, source, note)
+  values (v_item.id, v_item.code, v_item.name, p_delta, v_next, coalesce(p_source, 'Desktop'), p_note);
+
+  return v_item;
+end;
+$$;
+
+-- Enable Realtime updates
+alter publication supabase_realtime add table stock_items, stock_logs;
+
+-- Sample seed data
+insert into stock_items (code, name, category, quantity, low_threshold) values
+  ('20GP-STD', '20ft Standard Dry Container', 'Dry', 24, 8),
+  ('40GP-STD', '40ft Standard Dry Container', 'Dry', 18, 6),
+  ('40HC-DRY', '40ft High Cube Dry Container', 'Dry', 5, 8),
+  ('20RF-CLD', '20ft Reefer Cold Storage', 'Reefer', 0, 4),
+  ('40RF-HC',  '40ft High Cube Reefer', 'Reefer', 3, 5),
+  ('20OT-TOP', '20ft Open Top Container', 'Specialty', 9, 4),
+  ('40FR-FLT', '40ft Flat Rack Container', 'Specialty', 0, 3),
+  ('20TK-ISO', '20ft ISO Tank Container', 'Tank', 6, 3),
+  ('45HC-PW',  '45ft High Cube Pallet Wide', 'Dry', 2, 5),
+  ('10GP-MIN', '10ft Mini Storage Container', 'Compact', 14, 5),
+  ('40PW-DRY', '40ft Pallet Wide Container', 'Dry', 11, 4),
+  ('20DD-DBL', '20ft Double Door Container', 'Specialty', 7, 3)
+on conflict (code) do nothing;</pre>
+            <p class="text-[11px] rounded-xl px-3 py-2 border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">
+              <strong>RLS Note:</strong> For internal team use without auth, keep Row Level Security off or add permissive policies for <code>anon</code>. For production security, enable Supabase Auth and restrict policies to authenticated users.
+            </p>
+          </div>
+
+          <!-- Tab 3: GitHub & Netlify -->
+          <div id="tab-deploy" class="setup-panel hidden space-y-3 text-xs leading-relaxed" style="color: var(--text-secondary);">
+            <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
+              <div class="font-bold" style="color: var(--text-primary);">Step 1: Push to GitHub</div>
+              <p>Create a new repository (e.g. <code>fleet-container-stock</code>) and commit this single <code>index.html</code> file to the root directory.</p>
+            </div>
+            <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
+              <div class="font-bold" style="color: var(--text-primary);">Step 2: Host on Netlify</div>
+              <p>Import your GitHub repo in Netlify. Leave <strong>Build command</strong> blank and set <strong>Publish directory</strong> to <code>.</code> (root). Click <strong>Deploy</strong>.</p>
+            </div>
+            <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
+              <div class="font-bold" style="color: var(--text-primary);">Step 3: Mobile Home-Screen Shortcut</div>
+              <p>Open <code>https://your-site.netlify.app/?mode=phone</code> on your phone browser and tap <strong>Add to Home Screen</strong> so yard operators launch straight into the Stock Add & Minus form with zero dashboard clutter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST CONTAINER (Shared, respects Phone Privacy!)                     -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      // -------------------------------------------------------------------
+      // 1. CONSTANTS & STORAGE KEYS
+      // -------------------------------------------------------------------
+      const LS_THEME = 'fleet_container_stock_theme';
+      const LS_ITEMS = 'fleet_container_stock_items_v1';
+      const LS_LOGS  = 'fleet_container_stock_logs_v1';
+      const LS_SB_URL = 'fleet_container_stock_sb_url';
+      const LS_SB_KEY = 'fleet_container_stock_sb_key';
+
+      const SEED_ITEMS = [
+        { id: 'fc-01', code: '20GP-STD', name: '20ft Standard Dry Container', category: 'Dry', quantity: 24, low_threshold: 8 },
+        { id: 'fc-02', code: '40GP-STD', name: '40ft Standard Dry Container', category: 'Dry', quantity: 18, low_threshold: 6 },
+        { id: 'fc-03', code: '40HC-DRY', name: '40ft High Cube Dry Container', category: 'Dry', quantity: 5, low_threshold: 8 },
+        { id: 'fc-04', code: '20RF-CLD', name: '20ft Reefer Cold Storage', category: 'Reefer', quantity: 0, low_threshold: 4 },
+        { id: 'fc-05', code: '40RF-HC',  name: '40ft High Cube Reefer', category: 'Reefer', quantity: 3, low_threshold: 5 },
+        { id: 'fc-06', code: '20OT-TOP', name: '20ft Open Top Container', category: 'Specialty', quantity: 9, low_threshold: 4 },
+        { id: 'fc-07', code: '40FR-FLT', name: '40ft Flat Rack Container', category: 'Specialty', quantity: 0, low_threshold: 3 },
+        { id: 'fc-08', code: '20TK-ISO', name: '20ft ISO Tank Container', category: 'Tank', quantity: 6, low_threshold: 3 },
+        { id: 'fc-09', code: '45HC-PW',  name: '45ft High Cube Pallet Wide', category: 'Dry', quantity: 2, low_threshold: 5 },
+        { id: 'fc-10', code: '10GP-MIN', name: '10ft Mini Storage Container', category: 'Compact', quantity: 14, low_threshold: 5 },
+        { id: 'fc-11', code: '40PW-DRY', name: '40ft Pallet Wide Container', category: 'Dry', quantity: 11, low_threshold: 4 },
+        { id: 'fc-12', code: '20DD-DBL', name: '20ft Double Door Container', category: 'Specialty', quantity: 7, low_threshold: 3 },
+      ];
+
+      // -------------------------------------------------------------------
+      // 2. APPLICATION STATE
+      // -------------------------------------------------------------------
+      let items = [];
+      let logs = [];
+      let supabaseClient = null;
+      let isLive = false;
+      let realtimeChannel = null;
+
+      let selectedItemId = '';
+      let activeFilter = 'all'; // all | healthy | low | out
+      let tableSearch = '';
+      let sortBy = 'code';
+      let lastFlashedId = '';
+      let pendingConfirmCallback = null;
+
+      // URL ?mode=phone support
+      const urlParams = new URLSearchParams(window.location.search);
+      const isForcedPhone = urlParams.get('mode') === 'phone';
+      if (isForcedPhone) {
+        document.body.classList.add('force-phone');
+      }
+
+      // -------------------------------------------------------------------
+      // 3. UTILITIES
+      // -------------------------------------------------------------------
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uuid() {
+        if (crypto && crypto.randomUUID) return crypto.randomUUID();
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = (Math.random() * 16) | 0;
+          return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+        });
+      }
+
+      function getStatus(item) {
+        if (item.quantity <= 0) return 'out';
+        if (item.quantity <= item.low_threshold) return 'low';
+        return 'healthy';
+      }
+
+      function formatTime(iso) {
+        try {
+          return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch {
+          return '';
+        }
+      }
+
+      function highlightMatch(text, query) {
+        const safeText = esc(text);
+        if (!query) return safeText;
+        const idx = text.toLowerCase().indexOf(query.toLowerCase());
+        if (idx === -1) return safeText;
+        const before = esc(text.slice(0, idx));
+        const match = esc(text.slice(idx, idx + query.length));
+        const after = esc(text.slice(idx + query.length));
+        return `${before}<mark class="match-hl">${match}</mark>${after}`;
+      }
+
+      function rankAndFilterItems(query) {
+        const q = (query || '').trim().toLowerCase();
+        if (!q) return [...items].sort((a, b) => a.code.localeCompare(b.code));
+
+        const scored = [];
+        for (const item of items) {
+          const code = item.code.toLowerCase();
+          const name = item.name.toLowerCase();
+          const cat = (item.category || '').toLowerCase();
+
+          let score = -1;
+          if (code.startsWith(q)) score = 0;
+          else if (name.startsWith(q)) score = 1;
+          else if (code.includes(q)) score = 2;
+          else if (name.includes(q)) score = 3;
+          else if (cat.includes(q)) score = 4;
+
+          if (score >= 0) scored.push({ item, score });
+        }
+        scored.sort((a, b) => a.score - b.score || a.item.code.localeCompare(b.item.code));
+        return scored.map(s => s.item);
+      }
+
+      // -------------------------------------------------------------------
+      // 4. THEME SYSTEM
+      // -------------------------------------------------------------------
+      const SUN_SVG = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+      const MOON_SVG = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+
+      function applyTheme(theme) {
+        const next = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(LS_THEME, next);
+
+        const isDark = next === 'dark';
+        const icon = isDark ? SUN_SVG : MOON_SVG;
+        const label = isDark ? 'Light' : 'Dark';
+
+        const dIcon = document.getElementById('desktop-theme-icon');
+        const dLabel = document.getElementById('desktop-theme-label');
+        const pIcon = document.getElementById('phone-theme-icon');
+        const prIcon = document.getElementById('preview-theme-icon');
+
+        if (dIcon) dIcon.innerHTML = icon;
+        if (dLabel) dLabel.textContent = label;
+        if (pIcon) pIcon.innerHTML = icon;
+        if (prIcon) prIcon.innerHTML = icon;
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      }
+
+      // -------------------------------------------------------------------
+      // 5. TOAST NOTIFICATIONS (with 6s Undo button)
+      // -------------------------------------------------------------------
+      function showToast(message, type = 'success', undoAction = null) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const el = document.createElement('div');
+        let bg = 'var(--add-bg)';
+        let color = '#ffffff';
+        if (type === 'error') bg = 'var(--minus-bg)';
+        if (type === 'info') {
+          bg = 'var(--card-elevated)';
+          color = 'var(--text-primary)';
+        }
+
+        el.className = 'animate-toast pointer-events-auto rounded-xl px-4 py-3 shadow-xl border flex items-center justify-between gap-3 text-xs font-semibold';
+        el.style.background = bg;
+        el.style.color = color;
+        el.style.borderColor = type === 'info' ? 'var(--border-strong)' : 'transparent';
+
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = message;
+        el.appendChild(msgSpan);
+
+        if (undoAction) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Undo';
+          btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/20 hover:bg-white/30 text-white cursor-pointer shrink-0 transition';
+          btn.addEventListener('click', () => {
+            undoAction();
+            el.remove();
+          });
+          el.appendChild(btn);
+        }
+
+        container.appendChild(el);
+        const duration = undoAction ? 6000 : 3200;
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, duration);
+      }
+
+      // -------------------------------------------------------------------
+      // 6. LOCALSTORAGE DEMO MODE & SUPABASE DATA LAYER
+      // -------------------------------------------------------------------
+      function loadDemo() {
+        try {
+          const raw = localStorage.getItem(LS_ITEMS);
+          items = raw ? JSON.parse(raw) : SEED_ITEMS.map(x => ({ ...x, updated_at: new Date().toISOString() }));
+          if (!raw) localStorage.setItem(LS_ITEMS, JSON.stringify(items));
+        } catch {
+          items = SEED_ITEMS.map(x => ({ ...x, updated_at: new Date().toISOString() }));
+        }
+        try {
+          const rawL = localStorage.getItem(LS_LOGS);
+          logs = rawL ? JSON.parse(rawL) : [];
+        } catch {
+          logs = [];
+        }
+      }
+
+      function saveDemo() {
+        localStorage.setItem(LS_ITEMS, JSON.stringify(items));
+        localStorage.setItem(LS_LOGS, JSON.stringify(logs));
+      }
+
+      function updateConnUI() {
+        const badge = document.getElementById('conn-badge');
+        const banner = document.getElementById('demo-banner');
+        const modalStatus = document.getElementById('modal-conn-status');
+
+        if (isLive) {
+          if (badge) {
+            badge.style.background = 'var(--add-soft)';
+            badge.style.borderColor = 'var(--add-border)';
+            badge.style.color = 'var(--add-text)';
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--add-bg);"></span><span>Supabase Live</span>`;
+          }
+          if (banner) banner.classList.add('hidden');
+          if (modalStatus) {
+            modalStatus.textContent = 'Connected (Supabase Live)';
+            modalStatus.style.color = 'var(--add-text)';
+          }
+        } else {
+          if (badge) {
+            badge.style.background = 'var(--badge-low-bg)';
+            badge.style.borderColor = 'var(--badge-low-border)';
+            badge.style.color = 'var(--badge-low-text)';
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background: var(--row-low-border);"></span><span>Demo Mode</span>`;
+          }
+          if (banner && !banner.dataset.dismissed) banner.classList.remove('hidden');
+          if (modalStatus) {
+            modalStatus.textContent = 'Demo Mode (localStorage)';
+            modalStatus.style.color = 'var(--badge-low-text)';
+          }
+        }
+      }
+
+      async function fetchSupabase() {
+        if (!supabaseClient) return;
+        const { data: rows, error } = await supabaseClient
+          .from('stock_items')
+          .select('*')
+          .order('code', { ascending: true });
+        if (error) throw error;
+        items = (rows || []).map(r => ({
+          ...r,
+          low_threshold: r.low_threshold ?? r.low_stock_threshold ?? 5,
+        }));
+
+        const { data: logRows } = await supabaseClient
+          .from('stock_logs')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(20);
+        if (logRows) logs = logRows;
+        renderAll();
+      }
+
+      function subscribeRealtime() {
+        if (!supabaseClient) return;
+        if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+        realtimeChannel = supabaseClient
+          .channel('fleet-container-stock-live')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_items' }, () => fetchSupabase())
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_logs' }, () => fetchSupabase())
+          .subscribe();
+      }
+
+      async function initBackend() {
+        const url = (localStorage.getItem(LS_SB_URL) || '').trim();
+        const key = (localStorage.getItem(LS_SB_KEY) || '').trim();
+
+        if (url && key && window.supabase && typeof window.supabase.createClient === 'function') {
+          try {
+            supabaseClient = window.supabase.createClient(url, key);
+            await fetchSupabase();
+            isLive = true;
+            updateConnUI();
+            subscribeRealtime();
+            return { ok: true };
+          } catch (err) {
+            supabaseClient = null;
+            isLive = false;
+            updateConnUI();
+            loadDemo();
+            renderAll();
+            return { ok: false, error: err.message || 'Connection failed' };
+          }
+        }
+
+        supabaseClient = null;
+        isLive = false;
+        updateConnUI();
+        loadDemo();
+        renderAll();
+        return { ok: true };
+      }
+
+      // -------------------------------------------------------------------
+      // 7. STOCK ACTIONS (Adjust, Create/Edit, Delete, Undo)
+      // -------------------------------------------------------------------
+      async function adjustStock(itemId, delta, note, source) {
+        const item = items.find(i => i.id === itemId);
+        if (!item) return { ok: false, error: 'Please select a container stock item.' };
+        if (!Number.isInteger(delta) || delta === 0) return { ok: false, error: 'Enter a whole number greater than 0.' };
+
+        const isPhoneSource = source === 'Phone';
+
+        if (isLive && supabaseClient) {
+          // Try atomic RPC first
+          const rpc = await supabaseClient.rpc('adjust_stock', {
+            p_item_id: itemId,
+            p_delta: delta,
+            p_note: note || '',
+            p_source: source,
+          });
+          if (!rpc.error) {
+            lastFlashedId = itemId;
+            await fetchSupabase();
+            return { ok: true, item, newQty: rpc.data?.quantity };
+          }
+          if (String(rpc.error.message || '').includes('INSUFFICIENT_STOCK')) {
+            return {
+              ok: false,
+              error: isPhoneSource
+                ? 'Not enough stock available for that deduction'
+                : `Insufficient stock (${item.quantity} available)`,
+            };
+          }
+
+          // Fallback direct update
+          const { data: cur } = await supabaseClient.from('stock_items').select('*').eq('id', itemId).single();
+          if (!cur) return { ok: false, error: 'Could not read current stock.' };
+          const nextQty = cur.quantity + delta;
+          if (nextQty < 0) {
+            return {
+              ok: false,
+              error: isPhoneSource
+                ? 'Not enough stock available for that deduction'
+                : `Insufficient stock (${cur.quantity} available)`,
+            };
+          }
+          const { error: uErr } = await supabaseClient
+            .from('stock_items')
+            .update({ quantity: nextQty, updated_at: new Date().toISOString() })
+            .eq('id', itemId);
+          if (uErr) return { ok: false, error: uErr.message };
+
+          await supabaseClient.from('stock_logs').insert({
+            stock_item_id: itemId,
+            item_code: cur.code,
+            item_name: cur.name,
+            delta,
+            new_quantity: nextQty,
+            source,
+            note: note || '',
+          });
+          lastFlashedId = itemId;
+          await fetchSupabase();
+          return { ok: true, item: cur, newQty: nextQty };
+        }
+
+        // Demo Mode
+        const nextQty = item.quantity + delta;
+        if (nextQty < 0) {
+          return {
+            ok: false,
+            error: isPhoneSource
+              ? 'Not enough stock available for that deduction'
+              : `Insufficient stock (${item.quantity} available)`,
+          };
+        }
+
+        item.quantity = nextQty;
+        item.updated_at = new Date().toISOString();
+        lastFlashedId = item.id;
+
+        logs.unshift({
+          id: uuid(),
+          stock_item_id: item.id,
+          item_code: item.code,
+          item_name: item.name,
+          delta,
+          new_quantity: nextQty,
+          source,
+          note: note || '',
+          created_at: new Date().toISOString(),
+        });
+        logs = logs.slice(0, 30);
+
+        saveDemo();
+        renderAll();
+        return { ok: true, item, newQty: nextQty };
+      }
+
+      async function saveItem({ id, code, name, category, quantity, low_threshold }) {
+        const cleanCode = code.trim().toUpperCase();
+        const cleanName = name.trim();
+        if (!cleanCode || !cleanName) return { ok: false, error: 'Code and name are required.' };
+
+        const dup = items.find(i => i.code.toUpperCase() === cleanCode && i.id !== id);
+        if (dup) return { ok: false, error: `Code "${cleanCode}" already exists.` };
+
+        if (isLive && supabaseClient) {
+          const payload = { code: cleanCode, name: cleanName, category, quantity, low_threshold, updated_at: new Date().toISOString() };
+          const { error } = id
+            ? await supabaseClient.from('stock_items').update(payload).eq('id', id)
+            : await supabaseClient.from('stock_items').insert(payload);
+          if (error) return { ok: false, error: error.message };
+          await fetchSupabase();
+          return { ok: true };
+        }
+
+        if (id) {
+          const idx = items.findIndex(i => i.id === id);
+          if (idx !== -1) items[idx] = { ...items[idx], code: cleanCode, name: cleanName, category, quantity, low_threshold, updated_at: new Date().toISOString() };
+        } else {
+          const newItem = { id: uuid(), code: cleanCode, name: cleanName, category, quantity, low_threshold, updated_at: new Date().toISOString() };
+          items.push(newItem);
+          selectedItemId = newItem.id;
+        }
+        saveDemo();
+        renderAll();
+        return { ok: true };
+      }
+
+      async function deleteItem(id) {
+        if (isLive && supabaseClient) {
+          const { error } = await supabaseClient.from('stock_items').delete().eq('id', id);
+          if (error) return showToast(error.message, 'error');
+          await fetchSupabase();
+          showToast('Container item deleted', 'info');
+          return;
+        }
+        items = items.filter(i => i.id !== id);
+        if (selectedItemId === id) selectedItemId = '';
+        saveDemo();
+        renderAll();
+        showToast('Container item deleted', 'info');
+      }
+
+      // -------------------------------------------------------------------
+      // 8. SEARCHABLE TYPEAHEAD COMBOBOX + STOCK ADD & MINUS FORM
+      //    Shared builder; strictly hides quantities/status on Phone modes!
+      // -------------------------------------------------------------------
+      function buildFormHTML(mode) {
+        const isPhone = mode === 'phone' || mode === 'preview';
+        const p = `f-${mode}`;
+        const sel = items.find(i => i.id === selectedItemId) || null;
+
+        return `
+          <div id="${p}-card" class="glass-card rounded-2xl ${isPhone ? 'p-5 sm:p-6' : 'p-5'} w-full space-y-5">
+            <!-- Header -->
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="${isPhone ? 'text-xl' : 'text-base'} font-bold tracking-tight">Stock Update</h2>
+                <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                  ${isPhone ? 'Search container & adjust stock' : 'Select container to add or deduct units'}
+                </p>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--add-bg); box-shadow: 0 0 0 4px var(--add-soft);"></span>
+            </div>
+
+            <!-- STEP 1: Searchable Typeahead Combobox -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="${p}-search" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
+                  1. Select Container Stock
+                </label>
+              </div>
+
+              <!-- Selected Item Summary Pill -->
+              <div id="${p}-selected-pill" class="${sel ? '' : 'hidden'} rounded-xl px-3 py-2.5 border flex items-center justify-between gap-2"
+                   style="background: var(--accent-soft); border-color: var(--accent-border);">
+                <div class="min-w-0 flex items-center gap-2">
+                  <span class="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md shrink-0"
+                        style="background: var(--card-solid); color: var(--accent); border: 1px solid var(--accent-border);">${sel ? esc(sel.code) : ''}</span>
+                  <span class="text-xs font-semibold truncate" style="color: var(--text-primary);">${sel ? esc(sel.name) : ''}</span>
+                </div>
+                <button type="button" data-change-item="${p}" class="text-[11px] font-bold px-2 py-1 rounded-lg cursor-pointer shrink-0 transition"
+                        style="color: var(--accent);">Change</button>
+              </div>
+
+              <!-- Combobox Input -->
+              <div class="relative" id="${p}-combobox">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input id="${p}-search"
+                       type="text"
+                       role="combobox"
+                       aria-expanded="false"
+                       aria-controls="${p}-listbox"
+                       autocomplete="off"
+                       placeholder="Type container code or name..."
+                       class="surface-input w-full pl-10 pr-16 ${isPhone ? 'py-3.5 text-base' : 'py-2.5 text-sm'} rounded-xl font-medium" />
+                <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                  <button type="button" id="${p}-clear" class="hidden w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition"
+                          style="color: var(--text-muted);" aria-label="Clear search">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                  <button type="button" id="${p}-toggle" class="w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition"
+                          style="color: var(--text-muted);" aria-label="Toggle container list">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </div>
+
+                <!-- Dropdown Listbox -->
+                <div id="${p}-listbox" role="listbox" class="combobox-dropdown hidden absolute left-0 right-0 mt-1.5 rounded-xl max-h-60 overflow-y-auto z-40 p-1.5 space-y-0.5">
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Quantity Stepper -->
+            <div class="space-y-2">
+              <label for="${p}-qty" class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
+                2. Quantity
+              </label>
+              <div class="flex items-center gap-2">
+                <button type="button" data-step="-1" data-p="${p}" class="btn-step w-12 h-12 rounded-xl border text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 transition shrink-0"
+                        style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" aria-label="Decrease quantity">−</button>
+                <input id="${p}-qty" type="number" min="1" step="1" value="1" inputmode="numeric"
+                       class="surface-input flex-1 h-12 rounded-xl text-center font-mono-num text-xl font-bold" />
+                <button type="button" data-step="1" data-p="${p}" class="btn-step w-12 h-12 rounded-xl border text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 transition shrink-0"
+                        style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" aria-label="Increase quantity">+</button>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                ${[1, 5, 10, 25].map(n => `
+                  <button type="button" data-preset="${n}" data-p="${p}" class="btn-preset py-2 rounded-lg text-xs font-mono-num font-bold border cursor-pointer active:scale-95 transition"
+                          style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">+${n}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Optional Note -->
+            <div class="space-y-1.5">
+              <label for="${p}-note" class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Note / Reference <span class="normal-case font-normal opacity-70">(optional)</span>
+              </label>
+              <input id="${p}-note" type="text" placeholder="e.g. Yard B, Vessel MV Horizon"
+                     class="surface-input w-full px-3.5 ${isPhone ? 'py-3 text-base' : 'py-2.5 text-sm'} rounded-xl" />
+            </div>
+
+            <!-- DESKTOP-ONLY Live Preview Box (Strictly hidden on Phone!) -->
+            ${!isPhone ? `
+              <div id="${p}-preview-box" class="rounded-xl p-3 border text-xs space-y-1.5"
+                   style="background: var(--input-bg); border-color: var(--border-subtle);">
+                <div class="flex items-center justify-between">
+                  <span style="color: var(--text-muted);">Current Stock</span>
+                  <span id="${p}-cur-qty" class="font-mono-num font-bold">${sel ? sel.quantity : '—'}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span style="color: var(--add-text);">After Add</span>
+                  <span id="${p}-after-add" class="font-mono-num font-bold" style="color: var(--add-text);">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span style="color: var(--minus-text);">After Minus</span>
+                  <span id="${p}-after-minus" class="font-mono-num font-bold" style="color: var(--minus-text);">—</span>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- STEP 3: Action Buttons -->
+            <div class="space-y-2.5 pt-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
+                3. Apply Update
+              </div>
+              <div class="grid ${isPhone ? 'grid-cols-1 gap-2.5' : 'grid-cols-2 gap-2.5'}">
+                <button type="button" data-action="add" data-p="${p}" data-source="${isPhone ? 'Phone' : 'Desktop'}"
+                        class="btn-stock-action min-h-[52px] rounded-xl text-white font-bold text-sm tracking-wide shadow-sm cursor-pointer active:scale-[0.98] transition flex items-center justify-center gap-1.5"
+                        style="background: var(--add-bg);">
+                  + ADD STOCK
+                </button>
+                <button type="button" data-action="minus" data-p="${p}" data-source="${isPhone ? 'Phone' : 'Desktop'}"
+                        class="btn-stock-action min-h-[52px] rounded-xl text-white font-bold text-sm tracking-wide shadow-sm cursor-pointer active:scale-[0.98] transition flex items-center justify-center gap-1.5"
+                        style="background: var(--minus-bg);">
+                  − MINUS STOCK
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateDesktopPreviewBox() {
+        const curEl = document.getElementById('f-desktop-cur-qty');
+        const addEl = document.getElementById('f-desktop-after-add');
+        const minEl = document.getElementById('f-desktop-after-minus');
+        const qtyInput = document.getElementById('f-desktop-qty');
+        if (!curEl || !addEl || !minEl) return;
+
+        const sel = items.find(i => i.id === selectedItemId);
+        const amt = Math.max(1, parseInt(qtyInput?.value || '1', 10) || 1);
+        if (!sel) {
+          curEl.textContent = '—';
+          addEl.textContent = '—';
+          minEl.textContent = '—';
+          return;
+        }
+        curEl.textContent = sel.quantity;
+        addEl.textContent = `${sel.quantity} → ${sel.quantity + amt}`;
+        const nextMin = sel.quantity - amt;
+        minEl.textContent = nextMin < 0 ? 'Insufficient' : `${sel.quantity} → ${nextMin}`;
+      }
+
+      function mountAllForms() {
+        const mounts = [
+          { id: 'desktop-form-mount', mode: 'desktop' },
+          { id: 'phone-form-mount', mode: 'phone' },
+          { id: 'preview-form-mount', mode: 'preview' },
+        ];
+        for (const m of mounts) {
+          const el = document.getElementById(m.id);
+          if (!el) continue;
+          el.innerHTML = buildFormHTML(m.mode);
+          wireFormInstance(m.mode);
+        }
+        updateDesktopPreviewBox();
+      }
+
+      function wireFormInstance(mode) {
+        const p = `f-${mode}`;
+        const isPhone = mode === 'phone' || mode === 'preview';
+        const input = document.getElementById(`${p}-search`);
+        const listbox = document.getElementById(`${p}-listbox`);
+        const clearBtn = document.getElementById(`${p}-clear`);
+        const toggleBtn = document.getElementById(`${p}-toggle`);
+        const combobox = document.getElementById(`${p}-combobox`);
+        const qtyInput = document.getElementById(`${p}-qty`);
+        const noteInput = document.getElementById(`${p}-note`);
+
+        if (!input || !listbox) return;
+
+        let activeIndex = -1;
+        let currentMatches = [];
+
+        function renderDropdown(query) {
+          currentMatches = rankAndFilterItems(query);
+          activeIndex = currentMatches.length > 0 ? 0 : -1;
+
+          if (clearBtn) clearBtn.classList.toggle('hidden', !input.value);
+
+          if (currentMatches.length === 0) {
+            listbox.innerHTML = `
+              <div class="px-3 py-4 text-center space-y-2">
+                <div class="text-xs font-medium" style="color: var(--text-muted);">No matching stock items found</div>
+                ${!isPhone ? `
+                  <button type="button" id="${p}-quick-create" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border"
+                          style="background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);">
+                    + Create New Item
+                  </button>
+                ` : ''}
+              </div>
+            `;
+            const qc = document.getElementById(`${p}-quick-create`);
+            if (qc) {
+              qc.addEventListener('mousedown', e => {
+                e.preventDefault();
+                closeDropdown();
+                openItemModal('', input.value.trim());
+              });
+            }
+            return;
+          }
+
+          listbox.innerHTML = currentMatches.map((item, idx) => {
+            const st = getStatus(item);
+            const dotColor = st === 'out' ? 'var(--row-out-border)' : st === 'low' ? 'var(--row-low-border)' : 'var(--add-bg)';
+            const rightSide = isPhone
+              ? '' // STRICT PHONE RULE: No stock counts or status dots!
+              : `
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2 h-2 rounded-full" style="background: ${dotColor};"></span>
+                  <span class="font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded"
+                        style="background: var(--input-bg); color: ${st === 'out' ? 'var(--badge-out-text)' : st === 'low' ? 'var(--badge-low-text)' : 'var(--text-secondary)'};">${item.quantity}</span>
+                </div>
+              `;
+
+            return `
+              <div role="option"
+                   data-idx="${idx}"
+                   data-id="${esc(item.id)}"
+                   class="combobox-option ${idx === activeIndex ? 'active' : ''} px-3 py-2.5 rounded-lg cursor-pointer flex items-center justify-between gap-2">
+                <div class="min-w-0 flex items-center gap-2">
+                  <span class="font-mono-num text-xs font-bold px-1.5 py-0.5 rounded shrink-0"
+                        style="background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--accent);">${highlightMatch(item.code, query)}</span>
+                  <span class="text-xs font-medium truncate">${highlightMatch(item.name, query)}</span>
+                </div>
+                ${rightSide}
+              </div>
+            `;
+          }).join('');
+
+          listbox.querySelectorAll('.combobox-option').forEach(opt => {
+            opt.addEventListener('mousedown', e => {
+              e.preventDefault();
+              selectItem(opt.dataset.id);
+            });
+          });
+        }
+
+        function openDropdown() {
+          renderDropdown(input.value);
+          listbox.classList.remove('hidden');
+          input.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDropdown() {
+          listbox.classList.add('hidden');
+          input.setAttribute('aria-expanded', 'false');
+        }
+
+        function updateActiveHighlight() {
+          const opts = listbox.querySelectorAll('.combobox-option');
+          opts.forEach((opt, i) => {
+            opt.classList.toggle('active', i === activeIndex);
+            if (i === activeIndex) opt.scrollIntoView({ block: 'nearest' });
+          });
+        }
+
+        function selectItem(id) {
+          selectedItemId = id;
+          closeDropdown();
+          input.value = '';
+          if (clearBtn) clearBtn.classList.add('hidden');
+          mountAllForms();
+          renderTable();
+        }
+
+        input.addEventListener('focus', openDropdown);
+        input.addEventListener('input', openDropdown);
+
+        input.addEventListener('keydown', e => {
+          const isOpen = !listbox.classList.contains('hidden');
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!isOpen) return openDropdown();
+            if (currentMatches.length > 0) {
+              activeIndex = (activeIndex + 1) % currentMatches.length;
+              updateActiveHighlight();
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!isOpen) return openDropdown();
+            if (currentMatches.length > 0) {
+              activeIndex = (activeIndex - 1 + currentMatches.length) % currentMatches.length;
+              updateActiveHighlight();
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (isOpen && activeIndex >= 0 && currentMatches[activeIndex]) {
+              selectItem(currentMatches[activeIndex].id);
+            }
+          } else if (e.key === 'Escape') {
+            closeDropdown();
+          }
+        });
+
+        clearBtn?.addEventListener('click', () => {
+          input.value = '';
+          input.focus();
+          openDropdown();
+        });
+
+        toggleBtn?.addEventListener('click', () => {
+          if (listbox.classList.contains('hidden')) {
+            input.focus();
+            openDropdown();
+          } else {
+            closeDropdown();
+          }
+        });
+
+        document.addEventListener('click', e => {
+          if (combobox && !combobox.contains(e.target)) closeDropdown();
+        });
+
+        // Change button on selected pill
+        document.querySelector(`[data-change-item="${p}"]`)?.addEventListener('click', () => {
+          input.focus();
+          openDropdown();
+        });
+
+        // Stepper & Presets
+        document.querySelectorAll(`.btn-step[data-p="${p}"]`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            const step = parseInt(btn.dataset.step, 10);
+            const cur = parseInt(qtyInput.value, 10) || 1;
+            qtyInput.value = Math.max(1, cur + step);
+            updateDesktopPreviewBox();
+          });
+        });
+
+        document.querySelectorAll(`.btn-preset[data-p="${p}"]`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            qtyInput.value = btn.dataset.preset;
+            updateDesktopPreviewBox();
+          });
+        });
+
+        qtyInput?.addEventListener('input', updateDesktopPreviewBox);
+
+        // Add / Minus Actions
+        document.querySelectorAll(`.btn-stock-action[data-p="${p}"]`).forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const action = btn.dataset.action;
+            const source = btn.dataset.source;
+            const amount = parseInt(qtyInput.value, 10);
+            const note = noteInput ? noteInput.value.trim() : '';
+
+            if (!selectedItemId) {
+              showToast('Please select a container stock item first', 'error');
+              input.focus();
+              openDropdown();
+              return;
+            }
+            if (!Number.isInteger(amount) || amount < 1) {
+              showToast('Please enter a valid quantity (1 or more)', 'error');
+              return;
+            }
+
+            const delta = action === 'add' ? amount : -amount;
+            const res = await adjustStock(selectedItemId, delta, note, source);
+            if (!res.ok) {
+              showToast(res.error, 'error');
+              return;
+            }
+
+            // Strictly hide new totals on Phone!
+            const msg = source === 'Phone'
+              ? `${delta > 0 ? `Added +${amount} to` : `Removed ${amount} from`} ${res.item.code}`
+              : `${delta > 0 ? `Added +${amount} to` : `Removed ${amount} from`} ${res.item.code} (New total: ${res.newQty})`;
+
+            showToast(msg, delta > 0 ? 'success' : 'info', async () => {
+              const undoRes = await adjustStock(res.item.id, -delta, 'Undo adjustment', source);
+              if (undoRes.ok) {
+                showToast(`Undid adjustment on ${res.item.code}`, 'info');
+              }
+            });
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 9. DESKTOP RENDERING (KPIs, Filter Pills, Stock Table, Activity)
+      // -------------------------------------------------------------------
+      function renderKPIsAndPills() {
+        const totalTypes = items.length;
+        const totalUnits = items.reduce((s, i) => s + (Number(i.quantity) || 0), 0);
+        const healthyCount = items.filter(i => getStatus(i) === 'healthy').length;
+        const lowCount = items.filter(i => getStatus(i) === 'low').length;
+        const outCount = items.filter(i => getStatus(i) === 'out').length;
+
+        document.getElementById('kpi-types').textContent = totalTypes;
+        document.getElementById('kpi-units').textContent = totalUnits;
+        document.getElementById('kpi-low').textContent = lowCount;
+        document.getElementById('kpi-out').textContent = outCount;
+
+        // KPI active ring
+        document.querySelectorAll('.kpi-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.kpiFilter === activeFilter);
+        });
+
+        // Filter pills
+        const counts = { all: totalTypes, healthy: healthyCount, low: lowCount, out: outCount };
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+          const f = pill.dataset.filter;
+          const active = f === activeFilter;
+          const span = pill.querySelector('.pill-count');
+          if (span) span.textContent = counts[f] ?? 0;
+
+          if (active) {
+            pill.style.background = 'var(--accent)';
+            pill.style.color = '#ffffff';
+            pill.style.borderColor = 'transparent';
+          } else {
+            pill.style.background = 'var(--input-bg)';
+            pill.style.color = 'var(--text-secondary)';
+            pill.style.borderColor = 'var(--border-subtle)';
+          }
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('stock-table-body');
+        const empty = document.getElementById('table-empty');
+        if (!tbody || !empty) return;
+
+        const q = tableSearch.trim().toLowerCase();
+        let list = items.filter(item => {
+          const st = getStatus(item);
+          if (activeFilter === 'healthy' && st !== 'healthy') return false;
+          if (activeFilter === 'low' && st !== 'low') return false;
+          if (activeFilter === 'out' && st !== 'out') return false;
+          if (q) {
+            return item.code.toLowerCase().includes(q)
+              || item.name.toLowerCase().includes(q)
+              || (item.category || '').toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        // Sort
+        const statusRank = { out: 0, low: 1, healthy: 2 };
+        list.sort((a, b) => {
+          if (sortBy === 'name') return a.name.localeCompare(b.name);
+          if (sortBy === 'qty-asc') return a.quantity - b.quantity || a.code.localeCompare(b.code);
+          if (sortBy === 'qty-desc') return b.quantity - a.quantity || a.code.localeCompare(b.code);
+          if (sortBy === 'status') return statusRank[getStatus(a)] - statusRank[getStatus(b)] || a.quantity - b.quantity;
+          return a.code.localeCompare(b.code);
+        });
+
+        if (list.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = list.map(item => {
+          const st = getStatus(item);
+          const maxCap = Math.max(item.low_threshold * 3, item.quantity, 10);
+          const pct = Math.min(100, Math.round((item.quantity / maxCap) * 100));
+
+          let qtyColor = 'var(--text-primary)';
+          let barColor = 'var(--add-bg)';
+          let badge = `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border" style="background: var(--add-soft); color: var(--add-text); border-color: var(--add-border);">Healthy</span>`;
+
+          if (st === 'low') {
+            qtyColor = 'var(--badge-low-text)';
+            barColor = 'var(--row-low-border)';
+            badge = `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border" style="background: var(--badge-low-bg); color: var(--badge-low-text); border-color: var(--badge-low-border);">LOW STOCK</span>`;
+          } else if (st === 'out') {
+            qtyColor = 'var(--badge-out-text)';
+            barColor = 'var(--row-out-border)';
+            badge = `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border" style="background: var(--badge-out-bg); color: var(--badge-out-text); border-color: var(--badge-out-border);">OUT OF STOCK</span>`;
+          }
+
+          const selectedCls = item.id === selectedItemId ? 'row-selected' : '';
+          const flashCls = item.id === lastFlashedId ? 'row-flash' : '';
+
+          return `
+            <tr data-row-id="${esc(item.id)}" class="stock-row state-${st} ${selectedCls} ${flashCls} cursor-pointer" style="border-bottom: 1px solid var(--border-subtle);">
+              <td class="py-3.5 pl-4 pr-3 whitespace-nowrap">
+                <span class="font-mono-num text-xs font-bold px-2 py-1 rounded-md border"
+                      style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--accent);">${esc(item.code)}</span>
+              </td>
+              <td class="py-3.5 px-3">
+                <div class="font-semibold">${esc(item.name)}</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${esc(item.category || 'Dry')} · Min alert: ${item.low_threshold}</div>
+              </td>
+              <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                <span class="font-mono-num text-xl font-bold" style="color: ${qtyColor};">${item.quantity}</span>
+              </td>
+              <td class="py-3.5 px-3 hidden sm:table-cell">
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--input-bg);">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${barColor};"></div>
+                </div>
+              </td>
+              <td class="py-3.5 px-3 whitespace-nowrap">${badge}</td>
+              <td class="py-3.5 pl-2 pr-4 text-right whitespace-nowrap" data-no-row-select="true">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-edit="${esc(item.id)}" class="p-2 rounded-lg cursor-pointer transition" style="color: var(--text-muted);" title="Edit item">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  </button>
+                  <button type="button" data-del="${esc(item.id)}" class="p-2 rounded-lg cursor-pointer transition" style="color: var(--text-muted);" title="Delete item">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Clear flash marker after paint
+        if (lastFlashedId) setTimeout(() => { lastFlashedId = ''; }, 1200);
+
+        // Row click selects into Stock Update form
+        tbody.querySelectorAll('tr[data-row-id]').forEach(tr => {
+          tr.addEventListener('click', e => {
+            if (e.target.closest('[data-no-row-select="true"]')) return;
+            selectedItemId = tr.dataset.rowId;
+            mountAllForms();
+            renderTable();
+            const card = document.getElementById('f-desktop-card');
+            if (card) {
+              card.classList.remove('panel-pulse');
+              void card.offsetWidth;
+              card.classList.add('panel-pulse');
+            }
+          });
+        });
+
+        tbody.querySelectorAll('[data-edit]').forEach(btn => {
+          btn.addEventListener('click', () => openItemModal(btn.dataset.edit));
+        });
+        tbody.querySelectorAll('[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = items.find(i => i.id === btn.dataset.del);
+            if (!item) return;
+            openConfirm(
+              'Delete Container Item?',
+              `Remove ${item.code} — ${item.name} from your fleet stock list?`,
+              () => deleteItem(item.id)
+            );
+          });
+        });
+      }
+
+      function renderActivity() {
+        const tbody = document.getElementById('activity-tbody');
+        const empty = document.getElementById('activity-empty');
+        if (!tbody || !empty) return;
+
+        if (logs.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = logs.slice(0, 12).map(log => {
+          const isAdd = log.delta > 0;
+          const badge = isAdd
+            ? `<span class="font-mono-num font-bold px-2 py-0.5 rounded-full border" style="background: var(--add-soft); color: var(--add-text); border-color: var(--add-border);">+${log.delta}</span>`
+            : `<span class="font-mono-num font-bold px-2 py-0.5 rounded-full border" style="background: var(--minus-soft); color: var(--minus-text); border-color: var(--minus-border);">${log.delta}</span>`;
+          return `
+            <tr style="border-bottom: 1px solid var(--border-subtle);">
+              <td class="py-2.5 pl-5 pr-3 font-mono-num whitespace-nowrap" style="color: var(--text-muted);">${esc(formatTime(log.created_at))}</td>
+              <td class="py-2.5 px-3">
+                <span class="font-mono-num font-bold" style="color: var(--accent);">${esc(log.item_code)}</span>
+                <span class="ml-1" style="color: var(--text-secondary);">${esc(log.item_name)}</span>
+              </td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">${badge}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold">${log.new_quantity}</td>
+              <td class="py-2.5 px-3 hidden sm:table-cell" style="color: var(--text-muted);">${esc(log.source || 'Desktop')}</td>
+              <td class="py-2.5 pl-3 pr-5 truncate max-w-[160px]" style="color: var(--text-secondary);">${esc(log.note || '—')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderKPIsAndPills();
+        renderTable();
+        renderActivity();
+        mountAllForms();
+      }
+
+      // -------------------------------------------------------------------
+      // 10. MODALS & CSV EXPORT
+      // -------------------------------------------------------------------
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        pendingConfirmCallback = onOk;
+        openModal('confirm-modal');
+      }
+
+      function openItemModal(editId = '', prefillQuery = '') {
+        const err = document.getElementById('item-form-error');
+        err.classList.add('hidden');
+
+        if (editId) {
+          const item = items.find(i => i.id === editId);
+          if (!item) return;
+          document.getElementById('item-modal-title').textContent = 'Edit Container Stock Item';
+          document.getElementById('item-edit-id').value = item.id;
+          document.getElementById('item-code').value = item.code;
+          document.getElementById('item-name').value = item.name;
+          document.getElementById('item-category').value = item.category || 'Dry';
+          document.getElementById('item-qty').value = item.quantity;
+          document.getElementById('item-low').value = item.low_threshold;
+        } else {
+          document.getElementById('item-modal-title').textContent = 'New Container Stock Item';
+          document.getElementById('item-edit-id').value = '';
+          document.getElementById('item-code').value = prefillQuery && prefillQuery.length <= 12 ? prefillQuery.toUpperCase() : '';
+          document.getElementById('item-name').value = prefillQuery && prefillQuery.length > 12 ? prefillQuery : '';
+          document.getElementById('item-category').value = 'Dry';
+          document.getElementById('item-qty').value = 0;
+          document.getElementById('item-low').value = 5;
+        }
+        openModal('item-modal');
+      }
+
+      function switchSetupTab(tabName) {
+        document.querySelectorAll('.setup-tab').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.style.borderColor = active ? 'var(--accent)' : 'transparent';
+          btn.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
+        });
+        document.querySelectorAll('.setup-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+      }
+
+      function exportCSV() {
+        const headers = ['Code', 'Name', 'Category', 'Quantity', 'Low Threshold', 'Status'];
+        const rows = items.map(i => [
+          i.code,
+          `"${String(i.name).replace(/"/g, '""')}"`,
+          i.category || 'Dry',
+          i.quantity,
+          i.low_threshold,
+          getStatus(i).toUpperCase(),
+        ]);
+        const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'fleet-container-stock.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported fleet-container-stock.csv', 'success');
+      }
+
+      // -------------------------------------------------------------------
+      // 11. EVENT WIRING & BOOT
+      // -------------------------------------------------------------------
+      document.addEventListener('DOMContentLoaded', () => {
+        // Initialize saved theme (default dark)
+        const savedTheme = localStorage.getItem(LS_THEME) || 'dark';
+        applyTheme(savedTheme);
+
+        document.getElementById('desktop-theme-toggle')?.addEventListener('click', toggleTheme);
+        document.getElementById('phone-theme-toggle')?.addEventListener('click', toggleTheme);
+        document.getElementById('preview-theme-toggle')?.addEventListener('click', toggleTheme);
+
+        // Phone Preview modal
+        document.getElementById('btn-open-phone-preview')?.addEventListener('click', () => {
+          document.body.classList.add('preview-active');
+          mountAllForms();
+        });
+        document.getElementById('btn-close-phone-preview')?.addEventListener('click', () => {
+          document.body.classList.remove('preview-active');
+        });
+
+        // Demo Banner
+        document.getElementById('btn-dismiss-banner')?.addEventListener('click', () => {
+          const b = document.getElementById('demo-banner');
+          if (b) {
+            b.dataset.dismissed = '1';
+            b.classList.add('hidden');
+          }
+        });
+        document.getElementById('btn-banner-connect')?.addEventListener('click', () => {
+          switchSetupTab('conn');
+          openModal('setup-modal');
+        });
+
+        // Header buttons
+        document.getElementById('btn-new-item')?.addEventListener('click', () => openItemModal());
+        document.getElementById('btn-export-csv')?.addEventListener('click', exportCSV);
+        document.getElementById('btn-open-setup')?.addEventListener('click', () => {
+          document.getElementById('sb-url').value = localStorage.getItem(LS_SB_URL) || '';
+          document.getElementById('sb-key').value = localStorage.getItem(LS_SB_KEY) || '';
+          switchSetupTab('conn');
+          openModal('setup-modal');
+        });
+
+        // Modal close buttons
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+
+        // Confirm modal action
+        document.getElementById('btn-confirm-ok')?.addEventListener('click', () => {
+          if (typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
+          pendingConfirmCallback = null;
+          closeModal('confirm-modal');
+        });
+
+        // Setup Tabs
+        document.querySelectorAll('.setup-tab').forEach(tab => {
+          tab.addEventListener('click', () => switchSetupTab(tab.dataset.tab));
+        });
+
+        // KPI & Filter Pills
+        document.querySelectorAll('.kpi-card').forEach(card => {
+          card.addEventListener('click', () => {
+            activeFilter = card.dataset.kpiFilter;
+            renderKPIsAndPills();
+            renderTable();
+          });
+        });
+
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            activeFilter = pill.dataset.filter;
+            renderKPIsAndPills();
+            renderTable();
+          });
+        });
+
+        document.getElementById('table-search')?.addEventListener('input', e => {
+          tableSearch = e.target.value;
+          renderTable();
+        });
+
+        document.getElementById('table-sort')?.addEventListener('change', e => {
+          sortBy = e.target.value;
+          renderTable();
+        });
+
+        // Item Form submit
+        document.getElementById('item-form')?.addEventListener('submit', async e => {
+          e.preventDefault();
+          const err = document.getElementById('item-form-error');
+          const res = await saveItem({
+            id: document.getElementById('item-edit-id').value.trim(),
+            code: document.getElementById('item-code').value,
+            name: document.getElementById('item-name').value,
+            category: document.getElementById('item-category').value,
+            quantity: Math.max(0, parseInt(document.getElementById('item-qty').value, 10) || 0),
+            low_threshold: Math.max(0, parseInt(document.getElementById('item-low').value, 10) || 0),
+          });
+          if (!res.ok) {
+            err.textContent = res.error;
+            err.classList.remove('hidden');
+            return;
+          }
+          closeModal('item-modal');
+          showToast('Container stock item saved', 'success');
+        });
+
+        // Supabase connect form
+        document.getElementById('supabase-form')?.addEventListener('submit', async e => {
+          e.preventDefault();
+          const errBox = document.getElementById('sb-error');
+          errBox.classList.add('hidden');
+          const url = document.getElementById('sb-url').value.trim();
+          const key = document.getElementById('sb-key').value.trim();
+          if (!url || !key) {
+            errBox.textContent = 'Please enter both Supabase Project URL and Anon Public Key.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          localStorage.setItem(LS_SB_URL, url);
+          localStorage.setItem(LS_SB_KEY, key);
+          const res = await initBackend();
+          if (!res.ok) {
+            errBox.textContent = res.error || 'Could not connect to Supabase.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          closeModal('setup-modal');
+          showToast('Connected to Supabase Live!', 'success');
+        });
+
+        document.getElementById('btn-sb-disconnect')?.addEventListener('click', async () => {
+          localStorage.removeItem(LS_SB_URL);
+          localStorage.removeItem(LS_SB_KEY);
+          document.getElementById('sb-url').value = '';
+          document.getElementById('sb-key').value = '';
+          await initBackend();
+          showToast('Switched back to Demo Mode', 'info');
+        });
+
+        document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
+          openConfirm(
+            'Reset Demo Data?',
+            'This will restore all 12 sample container items and clear the activity log.',
+            () => {
+              items = SEED_ITEMS.map(x => ({ ...x, updated_at: new Date().toISOString() }));
+              logs = [];
+              selectedItemId = '';
+              saveDemo();
+              renderAll();
+              showToast('Demo data reset to defaults', 'info');
+            }
+          );
+        });
+
+        // Copy SQL using execCommand fallback for iFrames
+        document.getElementById('btn-copy-sql')?.addEventListener('click', () => {
+          const text = document.getElementById('sql-schema-code').textContent;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('SQL schema copied to clipboard!', 'success');
+        });
+
+        // Cross-tab Demo Mode sync
+        window.addEventListener('storage', e => {
+          if (!isLive && (e.key === LS_ITEMS || e.key === LS_LOGS)) {
+            loadDemo();
+            renderAll();
+          }
+          if (e.key === LS_THEME) {
+            applyTheme(e.newValue || 'dark');
+          }
+        });
+
+        // Boot
+        initBackend();
+      });
+    })();
+  </script>
+</body>
+</html>
