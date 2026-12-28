@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Fleet Container Stock</title>
 
   <!-- Fonts: Outfit (Modern Sans) & JetBrains Mono (Codes & Tabular Numerics) -->
@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS v3 CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Supabase JS v2 CDN -->
@@ -18,7 +18,7 @@
 
   <style>
     /* =====================================================================
-       THEME SYSTEM — Dual Calm Futuristic Dark & Eye-Friendly Light Themes
+       THEME SYSTEM — Calm Futuristic Dark & Eye-Friendly Light Themes
        ===================================================================== */
     :root,
     html[data-theme="dark"] {
@@ -28,78 +28,80 @@
       --bg-glow-2: rgba(16, 185, 129, 0.08);
       --bg-grid: rgba(148, 179, 204, 0.045);
 
-      --card-bg: rgba(17, 27, 40, 0.80);
+      --card-bg: rgba(17, 27, 40, 0.82);
       --card-solid: #111b28;
-      --card-elevated: rgba(24, 37, 54, 0.96);
+      --card-elevated: rgba(20, 32, 47, 0.97);
       --card-hover: rgba(30, 46, 67, 0.72);
-      --border-subtle: rgba(148, 179, 204, 0.15);
-      --border-strong: rgba(148, 179, 204, 0.28);
+      --border-subtle: rgba(148, 179, 204, 0.16);
+      --border-strong: rgba(148, 179, 204, 0.30);
 
       --text-primary: #e6eef5;
       --text-secondary: #94a8be;
-      --text-muted: #647b93;
+      --text-muted: #6c849d;
 
       --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
       --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-border: rgba(56, 189, 248, 0.35);
+      --accent-border: rgba(56, 189, 248, 0.36);
 
       --add-bg: #10b981;
       --add-bg-hover: #059669;
       --add-soft: rgba(16, 185, 129, 0.14);
       --add-text: #34d399;
-      --add-border: rgba(16, 185, 129, 0.35);
+      --add-border: rgba(16, 185, 129, 0.36);
 
       --minus-bg: #f43f5e;
       --minus-bg-hover: #e11d48;
       --minus-soft: rgba(244, 63, 94, 0.14);
       --minus-text: #fb7185;
-      --minus-border: rgba(244, 63, 94, 0.35);
+      --minus-border: rgba(244, 63, 94, 0.36);
 
       /* Row Highlighting */
       --row-ok-bg: transparent;
-      --row-ok-hover: rgba(56, 189, 248, 0.05);
+      --row-ok-hover: rgba(56, 189, 248, 0.055);
 
       --row-low-bg: rgba(245, 158, 11, 0.10);
-      --row-low-hover: rgba(245, 158, 11, 0.16);
+      --row-low-hover: rgba(245, 158, 11, 0.17);
       --row-low-border: #f59e0b;
       --badge-low-bg: rgba(245, 158, 11, 0.18);
       --badge-low-text: #fbbf24;
-      --badge-low-border: rgba(245, 158, 11, 0.40);
+      --badge-low-border: rgba(245, 158, 11, 0.42);
 
       --row-out-bg: rgba(239, 68, 68, 0.13);
-      --row-out-hover: rgba(239, 68, 68, 0.20);
+      --row-out-hover: rgba(239, 68, 68, 0.21);
       --row-out-border: #ef4444;
       --badge-out-bg: rgba(239, 68, 68, 0.22);
       --badge-out-text: #f87171;
       --badge-out-border: rgba(239, 68, 68, 0.48);
 
-      --input-bg: rgba(11, 18, 27, 0.72);
+      --input-bg: rgba(11, 18, 27, 0.76);
       --mark-bg: rgba(56, 189, 248, 0.28);
       --mark-text: #e0f2fe;
       --shadow-card: 0 12px 32px -12px rgba(2, 6, 14, 0.65);
-      --shadow-dropdown: 0 20px 44px -10px rgba(2, 6, 14, 0.80);
-      --scrollbar-thumb: rgba(148, 179, 204, 0.25);
+      --shadow-dropdown: 0 20px 44px -10px rgba(2, 6, 14, 0.82);
+      --scrollbar-thumb: rgba(148, 179, 204, 0.28);
     }
 
     html[data-theme="light"] {
       color-scheme: light;
-      --bg-base: #f1f5f9;
+      --bg-base: #eef4f8;
       --bg-glow-1: rgba(2, 132, 199, 0.08);
-      --bg-glow-2: rgba(5, 150, 105, 0.06);
+      --bg-glow-2: rgba(13, 148, 136, 0.07);
       --bg-grid: rgba(15, 23, 42, 0.032);
 
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.92);
       --card-solid: #ffffff;
-      --card-elevated: #ffffff;
-      --card-hover: #f8fafc;
-      --border-subtle: #cbd5e1;
-      --border-strong: #94a3b8;
+      --card-elevated: #fbfdfe;
+      --card-hover: #f1f5f9;
+      --border-subtle: #cfdbe6;
+      --border-strong: #94a9bc;
 
       --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --text-secondary: #42556b;
+      --text-muted: #60758c;
 
       --accent: #0284c7;
+      --accent-hover: #0369a1;
       --accent-soft: rgba(2, 132, 199, 0.10);
       --accent-border: rgba(2, 132, 199, 0.30);
 
@@ -117,7 +119,7 @@
 
       /* Row Highlighting */
       --row-ok-bg: transparent;
-      --row-ok-hover: #f1f5f9;
+      --row-ok-hover: #f1f6fa;
 
       --row-low-bg: #fef3c7;
       --row-low-hover: #fde68a;
@@ -133,22 +135,32 @@
       --badge-out-text: #991b1b;
       --badge-out-border: #ef4444;
 
-      --input-bg: #f8fafc;
+      --input-bg: #f6f9fc;
       --mark-bg: rgba(2, 132, 199, 0.18);
       --mark-text: #0c4a6e;
-      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
-      --shadow-dropdown: 0 18px 40px -10px rgba(15, 23, 42, 0.22);
+      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.11);
+      --shadow-dropdown: 0 18px 40px -10px rgba(15, 23, 42, 0.20);
       --scrollbar-thumb: rgba(100, 116, 139, 0.35);
     }
 
-    /* Base Styling & Smooth Theme Transition */
-    * {
+    /* =====================================================================
+       BASE STYLING (Fixed global box-sizing + overflow guards)
+       ===================================================================== */
+    *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: 'Outfit', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-base);
       background-image:
@@ -166,6 +178,17 @@
     .font-mono-num {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide native number input spinners so centered values never clip */
+    input[type="number"].no-spinner::-webkit-outer-spin-button,
+    input[type="number"].no-spinner::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"].no-spinner {
+      -moz-appearance: textfield;
+      appearance: textfield;
     }
 
     .glass-card {
@@ -192,6 +215,68 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
+    .ghost-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .ghost-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .accent-btn {
+      background: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.16s ease, transform 0.1s ease;
+    }
+    .accent-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .add-btn {
+      background: var(--add-bg);
+      color: #ffffff;
+      transition: background-color 0.16s ease, transform 0.1s ease, opacity 0.16s ease;
+    }
+    .add-btn:hover:not(:disabled) {
+      background: var(--add-bg-hover);
+    }
+
+    .minus-btn {
+      background: var(--minus-bg);
+      color: #ffffff;
+      transition: background-color 0.16s ease, transform 0.1s ease, opacity 0.16s ease;
+    }
+    .minus-btn:hover:not(:disabled) {
+      background: var(--minus-bg-hover);
+    }
+
+    .icon-btn {
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .icon-btn.danger:hover {
+      background: var(--minus-soft);
+      color: var(--minus-text);
+    }
+
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     /* Highlighted search match */
     mark.match-hl {
       background: var(--mark-bg);
@@ -202,9 +287,20 @@
     }
 
     /* Table Row States */
+    .data-row {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .data-row:last-child {
+      border-bottom: none;
+    }
+
     .stock-row {
       border-left: 4px solid transparent;
+      border-bottom: 1px solid var(--border-subtle);
       transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .stock-row:last-child {
+      border-bottom: none;
     }
     .stock-row.state-ok {
       background-color: var(--row-ok-bg);
@@ -263,19 +359,24 @@
     }
     #phone-root {
       display: none;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
     #phone-preview-modal {
       display: none;
     }
 
     body.force-phone #desktop-root,
-    body.force-phone #desktop-modals-layer {
+    body.force-phone #desktop-modals-layer,
+    body.force-phone #phone-preview-modal {
       display: none !important;
     }
     body.force-phone #phone-root {
       display: flex !important;
       flex-direction: column;
       min-height: 100vh;
+      min-height: 100dvh;
     }
 
     body.preview-active #phone-preview-modal {
@@ -292,6 +393,7 @@
         display: flex !important;
         flex-direction: column;
         min-height: 100vh;
+        min-height: 100dvh;
       }
     }
 
@@ -358,30 +460,24 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
             </svg>
           </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2.5">
-              <h1 class="text-lg font-bold tracking-tight truncate">Fleet Container Stock</h1>
-              <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full"></span>
-                <span>Demo Mode</span>
-              </span>
-            </div>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <h1 class="text-lg font-bold tracking-tight truncate">Fleet Container Stock</h1>
+            <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full"></span>
+              <span>Demo Mode</span>
+            </span>
           </div>
         </div>
 
         <!-- Right Controls -->
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Theme Toggle Pill -->
-          <button type="button" id="desktop-theme-toggle" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
-                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+          <button type="button" id="desktop-theme-toggle" class="ghost-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                   title="Switch Light / Dark theme">
             <span id="desktop-theme-icon" class="w-4 h-4 flex items-center justify-center"></span>
             <span id="desktop-theme-label" class="hidden sm:inline">Light</span>
           </button>
 
-          <!-- Phone View Toggle -->
-          <button type="button" id="btn-open-phone-preview" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
-                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+          <button type="button" id="btn-open-phone-preview" class="ghost-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                   title="Preview exact Phone UI">
             <svg class="w-4 h-4" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
@@ -390,9 +486,7 @@
             <span class="hidden md:inline">Phone View</span>
           </button>
 
-          <!-- Export CSV -->
-          <button type="button" id="btn-export-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
-                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
+          <button type="button" id="btn-export-csv" class="ghost-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                   title="Download CSV report">
             <svg class="w-4 h-4" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -400,18 +494,14 @@
             <span class="hidden lg:inline">Export CSV</span>
           </button>
 
-          <!-- Setup & Deploy -->
-          <button type="button" id="btn-open-setup" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer"
-                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);">
+          <button type="button" id="btn-open-setup" class="ghost-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer">
             <svg class="w-4 h-4" style="color: var(--add-text);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
             </svg>
-            <span class="hidden sm:inline">Setup & Deploy</span>
+            <span class="hidden sm:inline">Setup &amp; Deploy</span>
           </button>
 
-          <!-- + New Item -->
-          <button type="button" id="btn-new-item" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white transition shadow-sm cursor-pointer"
-                  style="background: var(--accent);">
+          <button type="button" id="btn-new-item" class="accent-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -427,22 +517,21 @@
       <!-- Dismissible Demo Mode Info Banner -->
       <div id="demo-banner" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border"
            style="border-color: var(--accent-border);">
-        <div class="flex items-center gap-2.5 text-xs sm:text-sm" style="color: var(--text-secondary);">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm min-w-0" style="color: var(--text-secondary);">
           <span class="inline-flex w-6 h-6 rounded-lg items-center justify-center shrink-0"
                 style="background: var(--accent-soft); color: var(--accent);">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </span>
-          <span>Running in <strong style="color: var(--text-primary);">Demo Mode</strong> with pre-seeded container stock stored locally in your browser (synced across tabs).</span>
+          <span>Running in <strong style="color: var(--text-primary);">Demo Mode</strong> with sample container stock saved locally in your browser (synced across tabs).</span>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btn-banner-connect" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border"
                   style="background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);">
             Connect Supabase
           </button>
-          <button type="button" id="btn-dismiss-banner" class="p-1.5 rounded-lg transition cursor-pointer"
-                  style="color: var(--text-muted);" title="Dismiss notice">
+          <button type="button" id="btn-dismiss-banner" class="icon-btn p-1.5 rounded-lg cursor-pointer" title="Dismiss notice" aria-label="Dismiss notice">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -452,17 +541,17 @@
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <button type="button" data-kpi-filter="all" class="kpi-card glass-card rounded-2xl p-4 text-left active">
           <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Total Stock Types</div>
-          <div class="mt-2 flex items-baseline justify-between">
+          <div class="mt-2 flex items-baseline justify-between gap-2">
             <span id="kpi-types" class="font-mono-num text-3xl font-bold">0</span>
             <span class="text-[11px] font-medium" style="color: var(--text-muted);">View all</span>
           </div>
         </button>
 
-        <button type="button" data-kpi-filter="healthy" class="kpi-card glass-card rounded-2xl p-4 text-left">
+        <button type="button" id="kpi-units-card" class="kpi-card glass-card rounded-2xl p-4 text-left">
           <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--add-text);">Total Units</div>
-          <div class="mt-2 flex items-baseline justify-between">
+          <div class="mt-2 flex items-baseline justify-between gap-2">
             <span id="kpi-units" class="font-mono-num text-3xl font-bold">0</span>
-            <span class="text-[11px] font-medium" style="color: var(--text-muted);">Healthy filter</span>
+            <span id="kpi-healthy-sub" class="text-[11px] font-medium" style="color: var(--text-muted);">0 healthy types</span>
           </div>
         </button>
 
@@ -472,7 +561,7 @@
             <span class="w-2 h-2 rounded-full" style="background: var(--row-low-border);"></span>
             Low Stock
           </div>
-          <div class="mt-2 flex items-baseline justify-between">
+          <div class="mt-2 flex items-baseline justify-between gap-2">
             <span id="kpi-low" class="font-mono-num text-3xl font-bold" style="color: var(--badge-low-text);">0</span>
             <span class="text-[11px] font-medium" style="color: var(--text-muted);">At or below min</span>
           </div>
@@ -484,7 +573,7 @@
             <span class="w-2 h-2 rounded-full" style="background: var(--row-out-border);"></span>
             Out of Stock
           </div>
-          <div class="mt-2 flex items-baseline justify-between">
+          <div class="mt-2 flex items-baseline justify-between gap-2">
             <span id="kpi-out" class="font-mono-num text-3xl font-bold" style="color: var(--badge-out-text);">0</span>
             <span class="text-[11px] font-medium" style="color: var(--text-muted);">Qty equals 0</span>
           </div>
@@ -495,7 +584,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
         <!-- LEFT: Stock Table + Recent Activity Log -->
-        <div class="lg:col-span-8 space-y-5">
+        <div class="lg:col-span-8 space-y-5 min-w-0">
 
           <!-- Stock Table Card -->
           <section class="glass-card rounded-2xl overflow-hidden">
@@ -505,11 +594,13 @@
                 <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <input id="table-search" type="text" placeholder="Filter table by code, name, or category..." class="surface-input w-full pl-9 pr-3 py-2 rounded-xl text-sm" />
+                <input id="table-search" type="text" placeholder="Filter table by code, name, or category..." class="surface-input w-full pl-9 pr-9 py-2 rounded-xl text-sm" />
+                <button type="button" id="table-search-clear" class="icon-btn hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer" aria-label="Clear filter">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <!-- Filter Pills -->
                 <div class="flex items-center gap-1" id="table-filter-pills">
                   <button type="button" data-filter="all" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">All <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
                   <button type="button" data-filter="healthy" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">Healthy <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
@@ -517,7 +608,6 @@
                   <button type="button" data-filter="out" class="filter-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition">Out <span class="pill-count font-mono-num opacity-75 ml-0.5">0</span></button>
                 </div>
 
-                <!-- Sort Selector -->
                 <select id="table-sort" class="surface-input px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
                   <option value="code">Sort: Code</option>
                   <option value="name">Sort: Name</option>
@@ -553,7 +643,7 @@
                     <th class="py-3 pl-2 pr-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="stock-table-body" class="divide-y text-sm" style="--tw-divide-opacity: 1;">
+                <tbody id="stock-table-body" class="text-sm">
                   <!-- Rendered via JS -->
                 </tbody>
               </table>
@@ -595,8 +685,8 @@
         </div>
 
         <!-- RIGHT: Sticky Stock Add & Minus Panel -->
-        <aside class="lg:col-span-4 lg:sticky lg:top-[84px]">
-          <div id="desktop-form-mount"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-[84px] min-w-0">
+          <div id="desktop-form-mount" class="w-full min-w-0"></div>
         </aside>
       </div>
     </main>
@@ -604,98 +694,115 @@
 
   <!-- ===================================================================== -->
   <!-- PHONE-ONLY VIEW (< 768px or ?mode=phone)                              -->
-  <!-- Strictly NO quantities, KPIs, tables, or stock status indicators!     -->
+  <!-- Strictly NO existing quantities, KPIs, tables, or status indicators!  -->
   <!-- ===================================================================== -->
   <div id="phone-root">
     <!-- Minimal Phone Top Bar -->
-    <header class="glass-card border-x-0 border-t-0 rounded-none sticky top-0 z-20">
-      <div class="px-4 h-14 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center border"
+    <header class="glass-card border-x-0 border-t-0 rounded-none sticky top-0 z-20 pt-[env(safe-area-inset-top)]">
+      <div class="px-3 sm:px-4 h-14 flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
                style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
             </svg>
           </div>
-          <span class="font-bold text-sm tracking-tight">Fleet Container Stock</span>
+          <span class="font-bold text-sm tracking-tight truncate">Fleet Container Stock</span>
         </div>
-        <button type="button" id="phone-theme-toggle" class="w-10 h-10 rounded-xl flex items-center justify-center border cursor-pointer transition"
-                style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
-                aria-label="Toggle light or dark theme">
-          <span id="phone-theme-icon" class="w-4 h-4 flex items-center justify-center"></span>
-        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="phone-new-item" class="accent-btn inline-flex items-center gap-1 px-2.5 h-9 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap"
+                  aria-label="Add new container item">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New</span>
+          </button>
+          <button type="button" id="phone-theme-toggle" class="ghost-btn w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer"
+                  aria-label="Toggle light or dark theme">
+            <span id="phone-theme-icon" class="w-4 h-4 flex items-center justify-center"></span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Phone Form Mount -->
-    <main class="flex-1 flex items-center justify-center p-4">
-      <div class="w-full max-w-[440px]" id="phone-form-mount"></div>
+    <!-- Phone Form Mount (uses my-auto instead of items-center to prevent top clipping) -->
+    <main class="flex-1 flex flex-col p-3 sm:p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] w-full max-w-full overflow-x-hidden">
+      <div class="w-full max-w-[440px] min-w-0 mx-auto my-auto" id="phone-form-mount"></div>
     </main>
   </div>
 
   <!-- ===================================================================== -->
   <!-- DESKTOP PHONE PREVIEW MODAL                                           -->
   <!-- ===================================================================== -->
-  <div id="phone-preview-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex-col items-center justify-center p-4 sm:p-6">
-    <div class="mb-4 flex items-center gap-3 flex-wrap justify-center">
-      <span class="text-xs font-medium text-white/90 tracking-wide">Phone View Preview — Only Add / Minus Form Visible</span>
+  <div id="phone-preview-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="mb-3 flex items-center gap-3 flex-wrap justify-center shrink-0">
+      <span class="text-xs font-medium text-white/90 tracking-wide">Phone View Preview — Add / Minus Form &amp; New Item</span>
       <button type="button" id="btn-close-phone-preview" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-900 hover:bg-slate-200 cursor-pointer shadow transition">
         Exit Phone View
       </button>
     </div>
 
-    <div class="w-[390px] max-w-full h-[760px] max-h-[84vh] rounded-[42px] border-[10px] border-slate-900 shadow-2xl overflow-hidden flex flex-col"
+    <div class="w-[390px] max-w-full h-[760px] max-h-[82vh] rounded-[42px] border-[10px] border-slate-900 shadow-2xl overflow-hidden flex flex-col shrink-0"
          style="background: var(--bg-base);">
       <!-- Phone Notch -->
       <div class="w-28 h-5 bg-slate-900 rounded-b-2xl mx-auto shrink-0"></div>
       <!-- Minimal Phone Header inside Preview -->
-      <div class="px-4 h-12 flex items-center justify-between border-b shrink-0" style="border-color: var(--border-subtle);">
-        <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-lg flex items-center justify-center border"
+      <div class="px-3 h-12 flex items-center justify-between gap-2 border-b shrink-0 min-w-0" style="border-color: var(--border-subtle);">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center border shrink-0"
                style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
             </svg>
           </div>
-          <span class="font-bold text-xs tracking-tight">Fleet Container Stock</span>
+          <span class="font-bold text-xs tracking-tight truncate">Fleet Container Stock</span>
         </div>
-        <button type="button" id="preview-theme-toggle" class="w-8 h-8 rounded-lg flex items-center justify-center border cursor-pointer"
-                style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);"
-                aria-label="Toggle theme">
-          <span id="preview-theme-icon" class="w-3.5 h-3.5 flex items-center justify-center"></span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="preview-new-item" class="accent-btn inline-flex items-center gap-1 px-2.5 h-8 rounded-lg text-[11px] font-bold cursor-pointer whitespace-nowrap"
+                  aria-label="Add new container item">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New</span>
+          </button>
+          <button type="button" id="preview-theme-toggle" class="ghost-btn w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer"
+                  aria-label="Toggle theme">
+            <span id="preview-theme-icon" class="w-3.5 h-3.5 flex items-center justify-center"></span>
+          </button>
+        </div>
       </div>
       <!-- Exact Phone Form Mount -->
-      <div class="flex-1 overflow-y-auto p-4 flex items-center justify-center">
-        <div class="w-full" id="preview-form-mount"></div>
+      <div class="flex-1 overflow-y-auto overflow-x-hidden p-3.5 flex flex-col">
+        <div class="w-full min-w-0 my-auto" id="preview-form-mount"></div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- DESKTOP MODALS LAYER                                                  -->
+  <!-- SHARED MODALS LAYER (Works on Desktop, Phone & Phone Preview!)        -->
   <!-- ===================================================================== -->
-  <div id="desktop-modals-layer">
+  <div id="shared-modals-layer">
 
-    <!-- MODAL: Add / Edit Stock Item -->
-    <div id="item-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
-      <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden" style="background: var(--card-elevated);">
-        <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
-          <h3 id="item-modal-title" class="text-base font-bold">New Container Stock Item</h3>
-          <button type="button" data-close-modal="item-modal" class="p-1.5 rounded-lg cursor-pointer" style="color: var(--text-muted);">
+    <!-- MODAL: Add / Edit Container Stock Item -->
+    <div id="item-modal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden my-auto" style="background: var(--card-elevated);">
+        <div class="px-5 py-4 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+          <h3 id="item-modal-title" class="text-base font-bold truncate">New Container Stock Item</h3>
+          <button type="button" data-close-modal="item-modal" class="icon-btn p-1.5 rounded-lg cursor-pointer shrink-0" aria-label="Close modal">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
-        <form id="item-form" class="p-5 space-y-4">
+        <form id="item-form" class="p-4 sm:p-5 space-y-4">
           <input type="hidden" id="item-edit-id" />
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Code *</label>
-              <input id="item-code" type="text" required placeholder="e.g. 20GP-STD" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num uppercase" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="min-w-0">
+              <label for="item-code" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Code *</label>
+              <input id="item-code" type="text" required maxlength="32" placeholder="e.g. 20GP-STD" class="surface-input w-full min-w-0 px-3 py-2.5 rounded-xl text-base sm:text-sm font-mono-num uppercase" />
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Category</label>
-              <select id="item-category" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm">
+            <div class="min-w-0">
+              <label for="item-category" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Category</label>
+              <select id="item-category" class="surface-input w-full min-w-0 px-3 py-2.5 rounded-xl text-base sm:text-sm">
                 <option value="Dry">Dry</option>
                 <option value="Reefer">Reefer</option>
                 <option value="Specialty">Specialty</option>
@@ -704,66 +811,68 @@
               </select>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Container Name *</label>
-            <input id="item-name" type="text" required placeholder="e.g. 20ft Standard Dry Container" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm" />
+          <div class="min-w-0">
+            <label for="item-name" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Container Name *</label>
+            <input id="item-name" type="text" required maxlength="100" placeholder="e.g. 20ft Standard Dry Container" class="surface-input w-full min-w-0 px-3 py-2.5 rounded-xl text-base sm:text-sm" />
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Quantity</label>
-              <input id="item-qty" type="number" min="0" step="1" required value="0" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+            <div class="min-w-0">
+              <label id="item-qty-label" for="item-qty" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Quantity</label>
+              <input id="item-qty" type="number" min="0" max="999999" step="1" value="0" inputmode="numeric" class="surface-input no-spinner w-full min-w-0 px-3 py-2.5 rounded-xl text-base sm:text-sm font-mono-num" />
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Low Stock Alert</label>
-              <input id="item-low" type="number" min="0" step="1" required value="5" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+            <div class="min-w-0">
+              <label for="item-low" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Low Stock Alert</label>
+              <input id="item-low" type="number" min="0" max="999999" step="1" value="5" inputmode="numeric" class="surface-input no-spinner w-full min-w-0 px-3 py-2.5 rounded-xl text-base sm:text-sm font-mono-num" />
             </div>
           </div>
           <div id="item-form-error" class="hidden text-xs font-semibold rounded-xl px-3 py-2 border"
                style="background: var(--row-out-bg); color: var(--badge-out-text); border-color: var(--badge-out-border);"></div>
           <div class="pt-2 flex items-center justify-end gap-2">
-            <button type="button" data-close-modal="item-modal" class="px-4 py-2.5 rounded-xl text-xs font-semibold border cursor-pointer"
-                    style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Cancel</button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
-                    style="background: var(--accent);">Save Item</button>
+            <button type="button" data-close-modal="item-modal" class="ghost-btn px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+            <button type="submit" id="btn-save-item" class="accent-btn px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Save Item</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- MODAL: Confirm Dialog (Delete Item / Reset Demo Data) -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <!-- MODAL: Confirm Dialog -->
+    <div id="confirm-modal" class="fixed inset-0 z-[65] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
       <div class="glass-card rounded-2xl w-full max-w-sm p-5 space-y-4" style="background: var(--card-elevated);">
         <div>
           <h3 id="confirm-title" class="text-base font-bold">Confirm Action</h3>
           <p id="confirm-message" class="text-sm mt-1" style="color: var(--text-secondary);">Are you sure?</p>
         </div>
         <div class="flex items-center justify-end gap-2">
-          <button type="button" data-close-modal="confirm-modal" class="px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
-                  style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Cancel</button>
-          <button type="button" id="btn-confirm-ok" class="px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
-                  style="background: var(--minus-bg);">Confirm</button>
+          <button type="button" data-close-modal="confirm-modal" class="ghost-btn px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="button" id="btn-confirm-ok" class="minus-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Confirm</button>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP-ONLY MODALS LAYER                                             -->
+  <!-- ===================================================================== -->
+  <div id="desktop-modals-layer">
 
     <!-- MODAL: Tabbed Setup & Deploy (Connection | SQL Schema | GitHub & Netlify) -->
-    <div id="setup-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div id="setup-modal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
       <div class="glass-card rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden" style="background: var(--card-elevated);">
         <div class="px-5 py-4 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-subtle);">
           <div>
-            <h3 class="text-base font-bold">Supabase Setup & Deployment</h3>
-            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Connect live cloud sync or deploy via GitHub & Netlify.</p>
+            <h3 class="text-base font-bold">Supabase Setup &amp; Deployment</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Connect live cloud sync or deploy via GitHub &amp; Netlify.</p>
           </div>
-          <button type="button" data-close-modal="setup-modal" class="p-1.5 rounded-lg cursor-pointer" style="color: var(--text-muted);">
+          <button type="button" data-close-modal="setup-modal" class="icon-btn p-1.5 rounded-lg cursor-pointer" aria-label="Close modal">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
         <!-- Tabs -->
-        <div class="px-5 pt-3 border-b flex items-center gap-2 shrink-0" style="border-color: var(--border-subtle);">
-          <button type="button" data-tab="conn" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition">1. Connection</button>
-          <button type="button" data-tab="sql" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition">2. SQL Schema</button>
-          <button type="button" data-tab="deploy" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition">3. GitHub & Netlify</button>
+        <div class="px-5 pt-3 border-b flex items-center gap-2 shrink-0 overflow-x-auto" style="border-color: var(--border-subtle);">
+          <button type="button" data-tab="conn" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition whitespace-nowrap">1. Connection</button>
+          <button type="button" data-tab="sql" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition whitespace-nowrap">2. SQL Schema</button>
+          <button type="button" data-tab="deploy" class="setup-tab px-3.5 py-2 text-xs font-bold border-b-2 cursor-pointer transition whitespace-nowrap">3. GitHub &amp; Netlify</button>
         </div>
 
         <!-- Tab Panels -->
@@ -777,24 +886,22 @@
 
             <form id="supabase-form" class="space-y-3.5">
               <div>
-                <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Supabase Project URL</label>
+                <label for="sb-url" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Supabase Project URL</label>
                 <input id="sb-url" type="url" placeholder="https://xxxxxxxx.supabase.co" class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Supabase Anon Public Key</label>
-                <input id="sb-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
+                <label for="sb-key" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Supabase Anon Public Key</label>
+                <input id="sb-key" type="text" autocomplete="off" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="surface-input w-full px-3 py-2.5 rounded-xl text-sm font-mono-num" />
               </div>
               <div id="sb-error" class="hidden text-xs font-semibold rounded-xl px-3 py-2 border"
                    style="background: var(--row-out-bg); color: var(--badge-out-text); border-color: var(--badge-out-border);"></div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <div class="flex items-center gap-2">
-                  <button type="button" id="btn-sb-disconnect" class="px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
-                          style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Back to Demo Mode</button>
-                  <button type="button" id="btn-reset-demo" class="px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer"
+                  <button type="button" id="btn-sb-disconnect" class="ghost-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">Back to Demo Mode</button>
+                  <button type="button" id="btn-reset-demo" class="px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition"
                           style="background: var(--minus-soft); border-color: var(--minus-border); color: var(--minus-text);">Reset Demo Data</button>
                 </div>
-                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
-                        style="background: var(--add-bg);">Test & Connect</button>
+                <button type="submit" id="btn-sb-connect" class="add-btn px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">Test &amp; Connect</button>
               </div>
             </form>
           </div>
@@ -802,12 +909,11 @@
           <!-- Tab 2: SQL Schema -->
           <div id="tab-sql" class="setup-panel hidden space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <p class="text-xs" style="color: var(--text-secondary);">Run this once in your Supabase Dashboard → <strong>SQL Editor</strong>.</p>
-              <button type="button" id="btn-copy-sql" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer shrink-0"
-                      style="background: var(--accent);">Copy SQL</button>
+              <p class="text-xs" style="color: var(--text-secondary);">Run this in your Supabase Dashboard → <strong>SQL Editor</strong>. Safe to re-run.</p>
+              <button type="button" id="btn-copy-sql" class="accent-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer shrink-0">Copy SQL</button>
             </div>
             <pre id="sql-schema-code" class="surface-input p-3.5 rounded-xl text-[11px] font-mono-num overflow-x-auto leading-relaxed whitespace-pre">-- Fleet Container Stock Schema (Supabase PostgreSQL)
-create table if not exists stock_items (
+create table if not exists public.stock_items (
   id uuid primary key default gen_random_uuid(),
   code text unique not null,
   name text not null,
@@ -817,9 +923,9 @@ create table if not exists stock_items (
   updated_at timestamptz not null default now()
 );
 
-create table if not exists stock_logs (
+create table if not exists public.stock_logs (
   id uuid primary key default gen_random_uuid(),
-  stock_item_id uuid references stock_items(id) on delete set null,
+  stock_item_id uuid references public.stock_items(id) on delete set null,
   item_code text not null,
   item_name text not null,
   delta int not null,
@@ -829,21 +935,29 @@ create table if not exists stock_logs (
   created_at timestamptz not null default now()
 );
 
+create index if not exists stock_logs_created_at_idx
+  on public.stock_logs (created_at desc);
+
 -- Atomic RPC preventing negative stock race conditions
-create or replace function adjust_stock(
+create or replace function public.adjust_stock(
   p_item_id uuid,
   p_delta int,
   p_note text default '',
   p_source text default 'Desktop'
-) returns stock_items
+) returns public.stock_items
 language plpgsql
 security definer
+set search_path = public
 as $$
 declare
-  v_item stock_items;
+  v_item public.stock_items;
   v_next int;
 begin
-  select * into v_item from stock_items where id = p_item_id for update;
+  if p_delta = 0 then
+    raise exception 'INVALID_DELTA';
+  end if;
+
+  select * into v_item from public.stock_items where id = p_item_id for update;
   if not found then
     raise exception 'Stock item not found';
   end if;
@@ -853,23 +967,39 @@ begin
     raise exception 'INSUFFICIENT_STOCK';
   end if;
 
-  update stock_items
+  update public.stock_items
   set quantity = v_next, updated_at = now()
   where id = p_item_id
   returning * into v_item;
 
-  insert into stock_logs(stock_item_id, item_code, item_name, delta, new_quantity, source, note)
-  values (v_item.id, v_item.code, v_item.name, p_delta, v_next, coalesce(p_source, 'Desktop'), p_note);
+  insert into public.stock_logs(stock_item_id, item_code, item_name, delta, new_quantity, source, note)
+  values (v_item.id, v_item.code, v_item.name, p_delta, v_next, coalesce(nullif(p_source, ''), 'Desktop'), coalesce(p_note, ''));
 
   return v_item;
 end;
 $$;
 
--- Enable Realtime updates
-alter publication supabase_realtime add table stock_items, stock_logs;
+-- Idempotent Realtime publication setup
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'stock_items'
+  ) then
+    alter publication supabase_realtime add table public.stock_items;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'stock_logs'
+  ) then
+    alter publication supabase_realtime add table public.stock_logs;
+  end if;
+end;
+$$;
 
 -- Sample seed data
-insert into stock_items (code, name, category, quantity, low_threshold) values
+insert into public.stock_items (code, name, category, quantity, low_threshold) values
   ('20GP-STD', '20ft Standard Dry Container', 'Dry', 24, 8),
   ('40GP-STD', '40ft Standard Dry Container', 'Dry', 18, 6),
   ('40HC-DRY', '40ft High Cube Dry Container', 'Dry', 5, 8),
@@ -884,7 +1014,7 @@ insert into stock_items (code, name, category, quantity, low_threshold) values
   ('20DD-DBL', '20ft Double Door Container', 'Specialty', 7, 3)
 on conflict (code) do nothing;</pre>
             <p class="text-[11px] rounded-xl px-3 py-2 border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">
-              <strong>RLS Note:</strong> For internal team use without auth, keep Row Level Security off or add permissive policies for <code>anon</code>. For production security, enable Supabase Auth and restrict policies to authenticated users.
+              <strong>RLS Note:</strong> For internal team use without login, keep Row Level Security disabled or add policies for <code>anon</code>. For production security, enable Supabase Auth and restrict table and RPC access to authenticated users.
             </p>
           </div>
 
@@ -892,15 +1022,15 @@ on conflict (code) do nothing;</pre>
           <div id="tab-deploy" class="setup-panel hidden space-y-3 text-xs leading-relaxed" style="color: var(--text-secondary);">
             <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
               <div class="font-bold" style="color: var(--text-primary);">Step 1: Push to GitHub</div>
-              <p>Create a new repository (e.g. <code>fleet-container-stock</code>) and commit this single <code>index.html</code> file to the root directory.</p>
+              <p>Create a repository (e.g. <code>fleet-container-stock</code>) and commit this single <code>index.html</code> file to the root directory.</p>
             </div>
             <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
               <div class="font-bold" style="color: var(--text-primary);">Step 2: Host on Netlify</div>
-              <p>Import your GitHub repo in Netlify. Leave <strong>Build command</strong> blank and set <strong>Publish directory</strong> to <code>.</code> (root). Click <strong>Deploy</strong>.</p>
+              <p>Import your GitHub repo in Netlify. Leave <strong>Build command</strong> blank and set <strong>Publish directory</strong> to <code>.</code> (root), then click <strong>Deploy</strong>.</p>
             </div>
             <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
               <div class="font-bold" style="color: var(--text-primary);">Step 3: Mobile Home-Screen Shortcut</div>
-              <p>Open <code>https://your-site.netlify.app/?mode=phone</code> on your phone browser and tap <strong>Add to Home Screen</strong> so yard operators launch straight into the Stock Add & Minus form with zero dashboard clutter.</p>
+              <p>Open <code>https://your-site.netlify.app/?mode=phone</code> on your phone and tap <strong>Add to Home Screen</strong> so operators launch straight into the Stock Update &amp; New Item form.</p>
             </div>
           </div>
         </div>
@@ -909,9 +1039,9 @@ on conflict (code) do nothing;</pre>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TOAST CONTAINER (Shared, respects Phone Privacy!)                     -->
+  <!-- TOAST CONTAINER (Shared, sits above modals & respects Phone Privacy)  -->
   <!-- ===================================================================== -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+  <div id="toast-container" class="fixed inset-x-3 bottom-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-[70] flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- APPLICATION JAVASCRIPT                                                -->
@@ -921,11 +1051,14 @@ on conflict (code) do nothing;</pre>
       // -------------------------------------------------------------------
       // 1. CONSTANTS & STORAGE KEYS
       // -------------------------------------------------------------------
-      const LS_THEME = 'fleet_container_stock_theme';
-      const LS_ITEMS = 'fleet_container_stock_items_v1';
-      const LS_LOGS  = 'fleet_container_stock_logs_v1';
+      const LS_THEME  = 'fleet_container_stock_theme';
+      const LS_ITEMS  = 'fleet_container_stock_items_v1';
+      const LS_LOGS   = 'fleet_container_stock_logs_v1';
       const LS_SB_URL = 'fleet_container_stock_sb_url';
       const LS_SB_KEY = 'fleet_container_stock_sb_key';
+      const SS_BANNER = 'fleet_container_stock_banner_dismissed';
+
+      const MAX_QTY = 999999;
 
       const SEED_ITEMS = [
         { id: 'fc-01', code: '20GP-STD', name: '20ft Standard Dry Container', category: 'Dry', quantity: 24, low_threshold: 8 },
@@ -957,11 +1090,14 @@ on conflict (code) do nothing;</pre>
       let sortBy = 'code';
       let lastFlashedId = '';
       let pendingConfirmCallback = null;
+      let itemModalSource = 'Desktop';
+      let isSavingItem = false;
+
+      const formControllers = [];
 
       // URL ?mode=phone support
       const urlParams = new URLSearchParams(window.location.search);
-      const isForcedPhone = urlParams.get('mode') === 'phone';
-      if (isForcedPhone) {
+      if (urlParams.get('mode') === 'phone') {
         document.body.classList.add('force-phone');
       }
 
@@ -978,11 +1114,25 @@ on conflict (code) do nothing;</pre>
       }
 
       function uuid() {
-        if (crypto && crypto.randomUUID) return crypto.randomUUID();
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
         return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
           const r = (Math.random() * 16) | 0;
           return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
         });
+      }
+
+      function normalizeItem(r) {
+        return {
+          id: String(r.id ?? uuid()),
+          code: String(r.code ?? '').trim().toUpperCase(),
+          name: String(r.name ?? '').trim(),
+          category: String(r.category || 'Dry'),
+          quantity: Math.max(0, Math.min(MAX_QTY, Math.floor(Number(r.quantity) || 0))),
+          low_threshold: Math.max(0, Math.min(MAX_QTY, Math.floor(Number(r.low_threshold ?? r.low_stock_threshold ?? 5) || 0))),
+          updated_at: r.updated_at || new Date().toISOString(),
+        };
       }
 
       function getStatus(item) {
@@ -991,23 +1141,28 @@ on conflict (code) do nothing;</pre>
         return 'healthy';
       }
 
-      function formatTime(iso) {
+      function formatLogTime(iso) {
         try {
-          return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '';
+          const now = new Date();
+          const sameDay = d.toDateString() === now.toDateString();
+          const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          if (sameDay) return time;
+          const date = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+          return `${date}, ${time}`;
         } catch {
           return '';
         }
       }
 
       function highlightMatch(text, query) {
-        const safeText = esc(text);
-        if (!query) return safeText;
-        const idx = text.toLowerCase().indexOf(query.toLowerCase());
-        if (idx === -1) return safeText;
-        const before = esc(text.slice(0, idx));
-        const match = esc(text.slice(idx, idx + query.length));
-        const after = esc(text.slice(idx + query.length));
-        return `${before}<mark class="match-hl">${match}</mark>${after}`;
+        const s = String(text ?? '');
+        const q = String(query ?? '').trim();
+        if (!q) return esc(s);
+        const idx = s.toLowerCase().indexOf(q.toLowerCase());
+        if (idx === -1) return esc(s);
+        return `${esc(s.slice(0, idx))}<mark class="match-hl">${esc(s.slice(idx, idx + q.length))}</mark>${esc(s.slice(idx + q.length))}`;
       }
 
       function rankAndFilterItems(query) {
@@ -1033,6 +1188,21 @@ on conflict (code) do nothing;</pre>
         return scored.map(s => s.item);
       }
 
+      function isValidHttpUrl(value) {
+        try {
+          const u = new URL(value);
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      }
+
+      function csvCell(value) {
+        let s = String(value ?? '');
+        if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+
       // -------------------------------------------------------------------
       // 4. THEME SYSTEM
       // -------------------------------------------------------------------
@@ -1042,7 +1212,7 @@ on conflict (code) do nothing;</pre>
       function applyTheme(theme) {
         const next = theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem(LS_THEME, next);
+        try { localStorage.setItem(LS_THEME, next); } catch { /* ignore */ }
 
         const isDark = next === 'dark';
         const icon = isDark ? SUN_SVG : MOON_SVG;
@@ -1065,7 +1235,7 @@ on conflict (code) do nothing;</pre>
       }
 
       // -------------------------------------------------------------------
-      // 5. TOAST NOTIFICATIONS (with 6s Undo button)
+      // 5. TOAST NOTIFICATIONS (with Undo button & error guard)
       // -------------------------------------------------------------------
       function showToast(message, type = 'success', undoAction = null) {
         const container = document.getElementById('toast-container');
@@ -1080,12 +1250,13 @@ on conflict (code) do nothing;</pre>
           color = 'var(--text-primary)';
         }
 
-        el.className = 'animate-toast pointer-events-auto rounded-xl px-4 py-3 shadow-xl border flex items-center justify-between gap-3 text-xs font-semibold';
+        el.className = 'animate-toast pointer-events-auto rounded-xl px-4 py-3 shadow-xl border flex items-center justify-between gap-3 text-xs font-semibold w-full sm:w-auto';
         el.style.background = bg;
         el.style.color = color;
         el.style.borderColor = type === 'info' ? 'var(--border-strong)' : 'transparent';
 
         const msgSpan = document.createElement('span');
+        msgSpan.className = 'min-w-0 break-words';
         msgSpan.textContent = message;
         el.appendChild(msgSpan);
 
@@ -1093,16 +1264,23 @@ on conflict (code) do nothing;</pre>
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = 'Undo';
-          btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/20 hover:bg-white/30 text-white cursor-pointer shrink-0 transition';
-          btn.addEventListener('click', () => {
-            undoAction();
-            el.remove();
+          btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer shrink-0 transition';
+          btn.style.background = type === 'info' ? 'var(--accent-soft)' : 'rgba(255,255,255,0.22)';
+          btn.style.color = type === 'info' ? 'var(--accent)' : '#ffffff';
+          btn.addEventListener('click', async () => {
+            if (btn.disabled) return;
+            btn.disabled = true;
+            try {
+              await undoAction();
+            } finally {
+              el.remove();
+            }
           });
           el.appendChild(btn);
         }
 
         container.appendChild(el);
-        const duration = undoAction ? 6000 : 3200;
+        const duration = undoAction ? 6500 : 3200;
         setTimeout(() => {
           el.style.opacity = '0';
           el.style.transition = 'opacity 0.2s ease';
@@ -1111,33 +1289,56 @@ on conflict (code) do nothing;</pre>
       }
 
       // -------------------------------------------------------------------
-      // 6. LOCALSTORAGE DEMO MODE & SUPABASE DATA LAYER
+      // 6. DEMO MODE (localStorage) & SUPABASE DATA LAYER
       // -------------------------------------------------------------------
       function loadDemo() {
         try {
           const raw = localStorage.getItem(LS_ITEMS);
-          items = raw ? JSON.parse(raw) : SEED_ITEMS.map(x => ({ ...x, updated_at: new Date().toISOString() }));
-          if (!raw) localStorage.setItem(LS_ITEMS, JSON.stringify(items));
+          const parsed = raw ? JSON.parse(raw) : null;
+          items = Array.isArray(parsed)
+            ? parsed.map(normalizeItem)
+            : SEED_ITEMS.map(normalizeItem);
+          if (!Array.isArray(parsed)) {
+            localStorage.setItem(LS_ITEMS, JSON.stringify(items));
+          }
         } catch {
-          items = SEED_ITEMS.map(x => ({ ...x, updated_at: new Date().toISOString() }));
+          items = SEED_ITEMS.map(normalizeItem);
         }
         try {
           const rawL = localStorage.getItem(LS_LOGS);
-          logs = rawL ? JSON.parse(rawL) : [];
+          const parsedL = rawL ? JSON.parse(rawL) : null;
+          logs = Array.isArray(parsedL) ? parsedL : [];
         } catch {
           logs = [];
+        }
+        if (selectedItemId && !items.some(i => i.id === selectedItemId)) {
+          selectedItemId = '';
         }
       }
 
       function saveDemo() {
-        localStorage.setItem(LS_ITEMS, JSON.stringify(items));
-        localStorage.setItem(LS_LOGS, JSON.stringify(logs));
+        try {
+          localStorage.setItem(LS_ITEMS, JSON.stringify(items));
+          localStorage.setItem(LS_LOGS, JSON.stringify(logs));
+        } catch {
+          showToast('Browser storage is full — changes could not be saved locally.', 'error');
+        }
+      }
+
+      function disconnectRealtime() {
+        if (supabaseClient && realtimeChannel) {
+          try { supabaseClient.removeChannel(realtimeChannel); } catch { /* ignore */ }
+        }
+        realtimeChannel = null;
       }
 
       function updateConnUI() {
         const badge = document.getElementById('conn-badge');
         const banner = document.getElementById('demo-banner');
         const modalStatus = document.getElementById('modal-conn-status');
+        const resetBtn = document.getElementById('btn-reset-demo');
+        const discBtn = document.getElementById('btn-sb-disconnect');
+        const bannerDismissed = sessionStorage.getItem(SS_BANNER) === '1';
 
         if (isLive) {
           if (badge) {
@@ -1146,11 +1347,13 @@ on conflict (code) do nothing;</pre>
             badge.style.color = 'var(--add-text)';
             badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--add-bg);"></span><span>Supabase Live</span>`;
           }
-          if (banner) banner.classList.add('hidden');
+          banner?.classList.add('hidden');
           if (modalStatus) {
             modalStatus.textContent = 'Connected (Supabase Live)';
             modalStatus.style.color = 'var(--add-text)';
           }
+          resetBtn?.classList.add('hidden');
+          discBtn?.classList.remove('hidden');
         } else {
           if (badge) {
             badge.style.background = 'var(--badge-low-bg)';
@@ -1158,43 +1361,88 @@ on conflict (code) do nothing;</pre>
             badge.style.color = 'var(--badge-low-text)';
             badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background: var(--row-low-border);"></span><span>Demo Mode</span>`;
           }
-          if (banner && !banner.dataset.dismissed) banner.classList.remove('hidden');
+          if (banner && !bannerDismissed) banner.classList.remove('hidden');
           if (modalStatus) {
             modalStatus.textContent = 'Demo Mode (localStorage)';
             modalStatus.style.color = 'var(--badge-low-text)';
           }
+          resetBtn?.classList.remove('hidden');
+          discBtn?.classList.add('hidden');
         }
       }
 
-      async function fetchSupabase() {
-        if (!supabaseClient) return;
-        const { data: rows, error } = await supabaseClient
+      async function fetchSupabase(client = supabaseClient) {
+        if (!client) throw new Error('Supabase client not initialized.');
+
+        const { data: rows, error } = await client
           .from('stock_items')
           .select('*')
           .order('code', { ascending: true });
         if (error) throw error;
-        items = (rows || []).map(r => ({
-          ...r,
-          low_threshold: r.low_threshold ?? r.low_stock_threshold ?? 5,
-        }));
 
-        const { data: logRows } = await supabaseClient
+        const nextItems = (rows || []).map(normalizeItem);
+
+        const { data: logRows, error: logErr } = await client
           .from('stock_logs')
           .select('*')
           .order('created_at', { ascending: false })
           .limit(20);
-        if (logRows) logs = logRows;
-        renderAll();
+        if (logErr) {
+          console.warn('Could not load stock_logs:', logErr.message);
+        }
+
+        items = nextItems;
+        if (Array.isArray(logRows)) logs = logRows;
+        if (selectedItemId && !items.some(i => i.id === selectedItemId)) {
+          selectedItemId = '';
+        }
+        renderDataViews();
       }
 
       function subscribeRealtime() {
         if (!supabaseClient) return;
-        if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+        disconnectRealtime();
         realtimeChannel = supabaseClient
           .channel('fleet-container-stock-live')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_items' }, () => fetchSupabase())
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_logs' }, () => fetchSupabase())
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_items' }, () => {
+            fetchSupabase().catch(err => console.warn('Realtime items sync error:', err));
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_logs' }, () => {
+            fetchSupabase().catch(err => console.warn('Realtime logs sync error:', err));
+          })
           .subscribe();
+      }
+
+      async function connectSupabaseCandidate(url, key) {
+        if (!isValidHttpUrl(url)) {
+          return { ok: false, error: 'Enter a valid Supabase Project URL starting with https://.' };
+        }
+        if (!key || key.length < 16) {
+          return { ok: false, error: 'Enter a valid Supabase Anon Public Key.' };
+        }
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+          return { ok: false, error: 'Supabase SDK failed to load. Check your internet connection.' };
+        }
+
+        try {
+          const candidate = window.supabase.createClient(url, key);
+          const { error: probeErr } = await candidate.from('stock_items').select('id').limit(1);
+          if (probeErr) throw probeErr;
+
+          disconnectRealtime();
+          supabaseClient = candidate;
+          isLive = true;
+          try {
+            localStorage.setItem(LS_SB_URL, url);
+            localStorage.setItem(LS_SB_KEY, key);
+          } catch { /* ignore */ }
+          await fetchSupabase(candidate);
+          updateConnUI();
+          subscribeRealtime();
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: err?.message || 'Could not connect to Supabase.' };
+        }
       }
 
       async function initBackend() {
@@ -1203,33 +1451,45 @@ on conflict (code) do nothing;</pre>
 
         if (url && key && window.supabase && typeof window.supabase.createClient === 'function') {
           try {
-            supabaseClient = window.supabase.createClient(url, key);
-            await fetchSupabase();
+            const candidate = window.supabase.createClient(url, key);
+            await fetchSupabase(candidate);
+            supabaseClient = candidate;
             isLive = true;
             updateConnUI();
             subscribeRealtime();
-            return { ok: true };
+            return;
           } catch (err) {
+            console.warn('Supabase auto-connect failed:', err);
+            disconnectRealtime();
             supabaseClient = null;
             isLive = false;
             updateConnUI();
             loadDemo();
-            renderAll();
-            return { ok: false, error: err.message || 'Connection failed' };
+            renderDataViews();
+            if (!document.body.classList.contains('force-phone')) {
+              showToast('Could not reach Supabase — using Demo Mode', 'error');
+            }
+            return;
           }
         }
 
+        disconnectRealtime();
         supabaseClient = null;
         isLive = false;
         updateConnUI();
         loadDemo();
-        renderAll();
-        return { ok: true };
+        renderDataViews();
       }
 
       // -------------------------------------------------------------------
-      // 7. STOCK ACTIONS (Adjust, Create/Edit, Delete, Undo)
+      // 7. STOCK ACTIONS (Adjust, Create/Edit, Delete)
       // -------------------------------------------------------------------
+      function isRpcMissingError(err) {
+        const code = String(err?.code || '');
+        const msg = String(err?.message || '').toLowerCase();
+        return code === 'PGRST202' || code === '42883' || msg.includes('could not find the function') || msg.includes('does not exist');
+      }
+
       async function adjustStock(itemId, delta, note, source) {
         const item = items.find(i => i.id === itemId);
         if (!item) return { ok: false, error: 'Please select a container stock item.' };
@@ -1238,18 +1498,20 @@ on conflict (code) do nothing;</pre>
         const isPhoneSource = source === 'Phone';
 
         if (isLive && supabaseClient) {
-          // Try atomic RPC first
           const rpc = await supabaseClient.rpc('adjust_stock', {
             p_item_id: itemId,
             p_delta: delta,
             p_note: note || '',
             p_source: source,
           });
+
           if (!rpc.error) {
+            const updated = Array.isArray(rpc.data) ? rpc.data[0] : rpc.data;
             lastFlashedId = itemId;
             await fetchSupabase();
-            return { ok: true, item, newQty: rpc.data?.quantity };
+            return { ok: true, item, newQty: updated?.quantity ?? (item.quantity + delta) };
           }
+
           if (String(rpc.error.message || '').includes('INSUFFICIENT_STOCK')) {
             return {
               ok: false,
@@ -1259,25 +1521,36 @@ on conflict (code) do nothing;</pre>
             };
           }
 
-          // Fallback direct update
-          const { data: cur } = await supabaseClient.from('stock_items').select('*').eq('id', itemId).single();
-          if (!cur) return { ok: false, error: 'Could not read current stock.' };
-          const nextQty = cur.quantity + delta;
+          if (!isRpcMissingError(rpc.error)) {
+            return { ok: false, error: rpc.error.message || 'Stock update failed.' };
+          }
+
+          // Fallback direct update only when adjust_stock RPC isn't installed
+          const { data: cur, error: readErr } = await supabaseClient
+            .from('stock_items')
+            .select('*')
+            .eq('id', itemId)
+            .single();
+          if (readErr || !cur) return { ok: false, error: readErr?.message || 'Could not read current stock.' };
+
+          const curQty = Number(cur.quantity) || 0;
+          const nextQty = curQty + delta;
           if (nextQty < 0) {
             return {
               ok: false,
               error: isPhoneSource
                 ? 'Not enough stock available for that deduction'
-                : `Insufficient stock (${cur.quantity} available)`,
+                : `Insufficient stock (${curQty} available)`,
             };
           }
+
           const { error: uErr } = await supabaseClient
             .from('stock_items')
             .update({ quantity: nextQty, updated_at: new Date().toISOString() })
             .eq('id', itemId);
           if (uErr) return { ok: false, error: uErr.message };
 
-          await supabaseClient.from('stock_logs').insert({
+          const { error: logErr } = await supabaseClient.from('stock_logs').insert({
             stock_item_id: itemId,
             item_code: cur.code,
             item_name: cur.name,
@@ -1286,9 +1559,11 @@ on conflict (code) do nothing;</pre>
             source,
             note: note || '',
           });
+          if (logErr) console.warn('Could not write stock log:', logErr.message);
+
           lastFlashedId = itemId;
           await fetchSupabase();
-          return { ok: true, item: cur, newQty: nextQty };
+          return { ok: true, item: normalizeItem(cur), newQty: nextQty };
         }
 
         // Demo Mode
@@ -1320,45 +1595,68 @@ on conflict (code) do nothing;</pre>
         logs = logs.slice(0, 30);
 
         saveDemo();
-        renderAll();
+        renderDataViews();
         return { ok: true, item, newQty: nextQty };
       }
 
       async function saveItem({ id, code, name, category, quantity, low_threshold }) {
-        const cleanCode = code.trim().toUpperCase();
-        const cleanName = name.trim();
-        if (!cleanCode || !cleanName) return { ok: false, error: 'Code and name are required.' };
+        const cleanCode = String(code || '').trim().toUpperCase();
+        const cleanName = String(name || '').trim();
+        if (!cleanCode || !cleanName) return { ok: false, error: 'Code and container name are required.' };
 
         const dup = items.find(i => i.code.toUpperCase() === cleanCode && i.id !== id);
         if (dup) return { ok: false, error: `Code "${cleanCode}" already exists.` };
 
+        const payload = {
+          code: cleanCode,
+          name: cleanName,
+          category: category || 'Dry',
+          quantity: Math.max(0, Math.min(MAX_QTY, Math.floor(Number(quantity) || 0))),
+          low_threshold: Math.max(0, Math.min(MAX_QTY, Math.floor(Number(low_threshold) || 0))),
+          updated_at: new Date().toISOString(),
+        };
+
         if (isLive && supabaseClient) {
-          const payload = { code: cleanCode, name: cleanName, category, quantity, low_threshold, updated_at: new Date().toISOString() };
-          const { error } = id
-            ? await supabaseClient.from('stock_items').update(payload).eq('id', id)
-            : await supabaseClient.from('stock_items').insert(payload);
-          if (error) return { ok: false, error: error.message };
-          await fetchSupabase();
-          return { ok: true };
+          if (id) {
+            const { error } = await supabaseClient.from('stock_items').update(payload).eq('id', id);
+            if (error) return { ok: false, error: error.message };
+            await fetchSupabase();
+            return { ok: true, code: cleanCode, name: cleanName, isNew: false };
+          } else {
+            const { data, error } = await supabaseClient
+              .from('stock_items')
+              .insert(payload)
+              .select('id')
+              .single();
+            if (error) return { ok: false, error: error.message };
+            if (data?.id) selectedItemId = data.id;
+            await fetchSupabase();
+            return { ok: true, code: cleanCode, name: cleanName, isNew: true };
+          }
         }
 
         if (id) {
           const idx = items.findIndex(i => i.id === id);
-          if (idx !== -1) items[idx] = { ...items[idx], code: cleanCode, name: cleanName, category, quantity, low_threshold, updated_at: new Date().toISOString() };
-        } else {
-          const newItem = { id: uuid(), code: cleanCode, name: cleanName, category, quantity, low_threshold, updated_at: new Date().toISOString() };
-          items.push(newItem);
-          selectedItemId = newItem.id;
+          if (idx !== -1) items[idx] = { ...items[idx], ...payload };
+          saveDemo();
+          renderDataViews();
+          return { ok: true, code: cleanCode, name: cleanName, isNew: false };
         }
+
+        const newItem = { id: uuid(), ...payload };
+        items.push(newItem);
+        selectedItemId = newItem.id;
+        lastFlashedId = newItem.id;
         saveDemo();
-        renderAll();
-        return { ok: true };
+        renderDataViews();
+        return { ok: true, code: cleanCode, name: cleanName, isNew: true };
       }
 
       async function deleteItem(id) {
         if (isLive && supabaseClient) {
           const { error } = await supabaseClient.from('stock_items').delete().eq('id', id);
           if (error) return showToast(error.message, 'error');
+          if (selectedItemId === id) selectedItemId = '';
           await fetchSupabase();
           showToast('Container item deleted', 'info');
           return;
@@ -1366,26 +1664,25 @@ on conflict (code) do nothing;</pre>
         items = items.filter(i => i.id !== id);
         if (selectedItemId === id) selectedItemId = '';
         saveDemo();
-        renderAll();
+        renderDataViews();
         showToast('Container item deleted', 'info');
       }
 
       // -------------------------------------------------------------------
-      // 8. SEARCHABLE TYPEAHEAD COMBOBOX + STOCK ADD & MINUS FORM
-      //    Shared builder; strictly hides quantities/status on Phone modes!
+      // 8. PERSISTENT FORM CONTROLLERS (No Listener Leaks / No Typing Wipes)
+      //    Strictly hides quantities & statuses on Phone & Preview modes!
       // -------------------------------------------------------------------
       function buildFormHTML(mode) {
         const isPhone = mode === 'phone' || mode === 'preview';
         const p = `f-${mode}`;
-        const sel = items.find(i => i.id === selectedItemId) || null;
 
         return `
-          <div id="${p}-card" class="glass-card rounded-2xl ${isPhone ? 'p-5 sm:p-6' : 'p-5'} w-full space-y-5">
+          <div id="${p}-card" class="glass-card rounded-2xl ${isPhone ? 'p-4 sm:p-6' : 'p-5'} w-full min-w-0 max-w-full space-y-5">
             <!-- Header -->
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="${isPhone ? 'text-xl' : 'text-base'} font-bold tracking-tight">Stock Update</h2>
-                <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <div class="min-w-0">
+                <h2 class="${isPhone ? 'text-lg sm:text-xl' : 'text-base'} font-bold tracking-tight truncate">Stock Update</h2>
+                <p class="text-xs mt-0.5 truncate" style="color: var(--text-muted);">
                   ${isPhone ? 'Search container & adjust stock' : 'Select container to add or deduct units'}
                 </p>
               </div>
@@ -1393,98 +1690,99 @@ on conflict (code) do nothing;</pre>
             </div>
 
             <!-- STEP 1: Searchable Typeahead Combobox -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label for="${p}-search" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
+            <div class="space-y-2 min-w-0">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <label for="${p}-search" class="text-[11px] font-bold uppercase tracking-wider truncate" style="color: var(--text-secondary);">
                   1. Select Container Stock
                 </label>
+                ${isPhone ? `
+                  <button type="button" id="${p}-new-item-link" class="text-[11px] font-bold shrink-0 cursor-pointer hover:underline"
+                          style="color: var(--accent);">+ New item</button>
+                ` : ''}
               </div>
 
               <!-- Selected Item Summary Pill -->
-              <div id="${p}-selected-pill" class="${sel ? '' : 'hidden'} rounded-xl px-3 py-2.5 border flex items-center justify-between gap-2"
+              <div id="${p}-selected-pill" class="hidden rounded-xl px-3 py-2.5 border flex items-center justify-between gap-2 min-w-0"
                    style="background: var(--accent-soft); border-color: var(--accent-border);">
-                <div class="min-w-0 flex items-center gap-2">
-                  <span class="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md shrink-0"
-                        style="background: var(--card-solid); color: var(--accent); border: 1px solid var(--accent-border);">${sel ? esc(sel.code) : ''}</span>
-                  <span class="text-xs font-semibold truncate" style="color: var(--text-primary);">${sel ? esc(sel.name) : ''}</span>
+                <div class="min-w-0 flex items-center gap-2 flex-1">
+                  <span id="${p}-sel-code" class="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md shrink-0"
+                        style="background: var(--card-solid); color: var(--accent); border: 1px solid var(--accent-border);"></span>
+                  <span id="${p}-sel-name" class="text-xs font-semibold truncate" style="color: var(--text-primary);"></span>
                 </div>
-                <button type="button" data-change-item="${p}" class="text-[11px] font-bold px-2 py-1 rounded-lg cursor-pointer shrink-0 transition"
+                <button type="button" id="${p}-change-btn" class="text-[11px] font-bold px-2 py-1 rounded-lg cursor-pointer shrink-0 transition hover:underline"
                         style="color: var(--accent);">Change</button>
               </div>
 
               <!-- Combobox Input -->
-              <div class="relative" id="${p}-combobox">
-                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <div class="relative w-full min-w-0" id="${p}-combobox">
+                <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 <input id="${p}-search"
                        type="text"
                        role="combobox"
                        aria-expanded="false"
+                       aria-autocomplete="list"
                        aria-controls="${p}-listbox"
                        autocomplete="off"
                        placeholder="Type container code or name..."
-                       class="surface-input w-full pl-10 pr-16 ${isPhone ? 'py-3.5 text-base' : 'py-2.5 text-sm'} rounded-xl font-medium" />
+                       class="surface-input w-full min-w-0 pl-9 pr-16 ${isPhone ? 'py-3 text-base' : 'py-2.5 text-sm'} rounded-xl font-medium" />
                 <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
-                  <button type="button" id="${p}-clear" class="hidden w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition"
-                          style="color: var(--text-muted);" aria-label="Clear search">
+                  <button type="button" id="${p}-clear" class="icon-btn hidden w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer" aria-label="Clear search">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                   </button>
-                  <button type="button" id="${p}-toggle" class="w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition"
-                          style="color: var(--text-muted);" aria-label="Toggle container list">
+                  <button type="button" id="${p}-toggle" class="icon-btn w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer" aria-label="Toggle container list">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
                 </div>
 
                 <!-- Dropdown Listbox -->
-                <div id="${p}-listbox" role="listbox" class="combobox-dropdown hidden absolute left-0 right-0 mt-1.5 rounded-xl max-h-60 overflow-y-auto z-40 p-1.5 space-y-0.5">
-                </div>
+                <div id="${p}-listbox" role="listbox" class="combobox-dropdown hidden absolute left-0 right-0 mt-1.5 rounded-xl max-h-56 overflow-y-auto z-40 p-1.5 space-y-0.5"></div>
               </div>
             </div>
 
-            <!-- STEP 2: Quantity Stepper -->
-            <div class="space-y-2">
+            <!-- STEP 2: Quantity Stepper (Fixed mobile overflow with flex-1 min-w-0 w-full) -->
+            <div class="space-y-2 min-w-0">
               <label for="${p}-qty" class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
                 2. Quantity
               </label>
-              <div class="flex items-center gap-2">
-                <button type="button" data-step="-1" data-p="${p}" class="btn-step w-12 h-12 rounded-xl border text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 transition shrink-0"
-                        style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" aria-label="Decrease quantity">−</button>
-                <input id="${p}-qty" type="number" min="1" step="1" value="1" inputmode="numeric"
-                       class="surface-input flex-1 h-12 rounded-xl text-center font-mono-num text-xl font-bold" />
-                <button type="button" data-step="1" data-p="${p}" class="btn-step w-12 h-12 rounded-xl border text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 transition shrink-0"
-                        style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-primary);" aria-label="Increase quantity">+</button>
+              <div class="flex items-center gap-2 w-full min-w-0">
+                <button type="button" data-step="-1" class="btn-step ghost-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+                        aria-label="Decrease quantity">−</button>
+                <input id="${p}-qty" type="number" min="1" max="${MAX_QTY}" step="1" value="1" inputmode="numeric" enterkeyhint="done"
+                       class="surface-input no-spinner flex-1 min-w-0 w-full h-11 sm:h-12 px-2 rounded-xl text-center font-mono-num text-xl font-bold" />
+                <button type="button" data-step="1" class="btn-step ghost-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+                        aria-label="Increase quantity">+</button>
               </div>
-              <div class="grid grid-cols-4 gap-2">
+              <div class="grid grid-cols-4 gap-1.5 sm:gap-2 w-full min-w-0">
                 ${[1, 5, 10, 25].map(n => `
-                  <button type="button" data-preset="${n}" data-p="${p}" class="btn-preset py-2 rounded-lg text-xs font-mono-num font-bold border cursor-pointer active:scale-95 transition"
-                          style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">+${n}</button>
+                  <button type="button" data-preset="${n}" class="btn-preset ghost-btn py-2 px-1 rounded-lg text-xs font-mono-num font-bold cursor-pointer active:scale-95 min-w-0 truncate">+${n}</button>
                 `).join('')}
               </div>
             </div>
 
             <!-- Optional Note -->
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 min-w-0">
               <label for="${p}-note" class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
                 Note / Reference <span class="normal-case font-normal opacity-70">(optional)</span>
               </label>
-              <input id="${p}-note" type="text" placeholder="e.g. Yard B, Vessel MV Horizon"
-                     class="surface-input w-full px-3.5 ${isPhone ? 'py-3 text-base' : 'py-2.5 text-sm'} rounded-xl" />
+              <input id="${p}-note" type="text" maxlength="160" placeholder="e.g. Yard B, Vessel MV Horizon"
+                     class="surface-input w-full min-w-0 px-3.5 ${isPhone ? 'py-3 text-base' : 'py-2.5 text-sm'} rounded-xl" />
             </div>
 
             <!-- DESKTOP-ONLY Live Preview Box (Strictly hidden on Phone!) -->
             ${!isPhone ? `
-              <div id="${p}-preview-box" class="rounded-xl p-3 border text-xs space-y-1.5"
+              <div class="rounded-xl p-3 border text-xs space-y-1.5"
                    style="background: var(--input-bg); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span style="color: var(--text-muted);">Current Stock</span>
-                  <span id="${p}-cur-qty" class="font-mono-num font-bold">${sel ? sel.quantity : '—'}</span>
+                  <span id="${p}-cur-qty" class="font-mono-num font-bold">—</span>
                 </div>
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span style="color: var(--add-text);">After Add</span>
                   <span id="${p}-after-add" class="font-mono-num font-bold" style="color: var(--add-text);">—</span>
                 </div>
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span style="color: var(--minus-text);">After Minus</span>
                   <span id="${p}-after-minus" class="font-mono-num font-bold" style="color: var(--minus-text);">—</span>
                 </div>
@@ -1492,19 +1790,17 @@ on conflict (code) do nothing;</pre>
             ` : ''}
 
             <!-- STEP 3: Action Buttons -->
-            <div class="space-y-2.5 pt-1">
+            <div class="space-y-2.5 pt-1 min-w-0">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
                 3. Apply Update
               </div>
-              <div class="grid ${isPhone ? 'grid-cols-1 gap-2.5' : 'grid-cols-2 gap-2.5'}">
-                <button type="button" data-action="add" data-p="${p}" data-source="${isPhone ? 'Phone' : 'Desktop'}"
-                        class="btn-stock-action min-h-[52px] rounded-xl text-white font-bold text-sm tracking-wide shadow-sm cursor-pointer active:scale-[0.98] transition flex items-center justify-center gap-1.5"
-                        style="background: var(--add-bg);">
+              <div class="grid ${isPhone ? 'grid-cols-1 gap-2.5' : 'grid-cols-2 gap-2.5'} w-full min-w-0">
+                <button type="button" data-action="add" data-source="${isPhone ? 'Phone' : 'Desktop'}"
+                        class="btn-stock-action add-btn min-h-[50px] sm:min-h-[52px] rounded-xl font-bold text-sm tracking-wide shadow-sm cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5 w-full min-w-0">
                   + ADD STOCK
                 </button>
-                <button type="button" data-action="minus" data-p="${p}" data-source="${isPhone ? 'Phone' : 'Desktop'}"
-                        class="btn-stock-action min-h-[52px] rounded-xl text-white font-bold text-sm tracking-wide shadow-sm cursor-pointer active:scale-[0.98] transition flex items-center justify-center gap-1.5"
-                        style="background: var(--minus-bg);">
+                <button type="button" data-action="minus" data-source="${isPhone ? 'Phone' : 'Desktop'}"
+                        class="btn-stock-action minus-btn min-h-[50px] sm:min-h-[52px] rounded-xl font-bold text-sm tracking-wide shadow-sm cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5 w-full min-w-0">
                   − MINUS STOCK
                 </button>
               </div>
@@ -1513,106 +1809,123 @@ on conflict (code) do nothing;</pre>
         `;
       }
 
-      function updateDesktopPreviewBox() {
-        const curEl = document.getElementById('f-desktop-cur-qty');
-        const addEl = document.getElementById('f-desktop-after-add');
-        const minEl = document.getElementById('f-desktop-after-minus');
-        const qtyInput = document.getElementById('f-desktop-qty');
-        if (!curEl || !addEl || !minEl) return;
+      function initFormInstance(mountId, mode) {
+        const mount = document.getElementById(mountId);
+        if (!mount) return null;
 
-        const sel = items.find(i => i.id === selectedItemId);
-        const amt = Math.max(1, parseInt(qtyInput?.value || '1', 10) || 1);
-        if (!sel) {
-          curEl.textContent = '—';
-          addEl.textContent = '—';
-          minEl.textContent = '—';
-          return;
-        }
-        curEl.textContent = sel.quantity;
-        addEl.textContent = `${sel.quantity} → ${sel.quantity + amt}`;
-        const nextMin = sel.quantity - amt;
-        minEl.textContent = nextMin < 0 ? 'Insufficient' : `${sel.quantity} → ${nextMin}`;
-      }
+        mount.innerHTML = buildFormHTML(mode);
 
-      function mountAllForms() {
-        const mounts = [
-          { id: 'desktop-form-mount', mode: 'desktop' },
-          { id: 'phone-form-mount', mode: 'phone' },
-          { id: 'preview-form-mount', mode: 'preview' },
-        ];
-        for (const m of mounts) {
-          const el = document.getElementById(m.id);
-          if (!el) continue;
-          el.innerHTML = buildFormHTML(m.mode);
-          wireFormInstance(m.mode);
-        }
-        updateDesktopPreviewBox();
-      }
-
-      function wireFormInstance(mode) {
         const p = `f-${mode}`;
         const isPhone = mode === 'phone' || mode === 'preview';
+        const card = document.getElementById(`${p}-card`);
+        const selPill = document.getElementById(`${p}-selected-pill`);
+        const selCode = document.getElementById(`${p}-sel-code`);
+        const selName = document.getElementById(`${p}-sel-name`);
+        const changeBtn = document.getElementById(`${p}-change-btn`);
+        const newItemLink = document.getElementById(`${p}-new-item-link`);
+        const combobox = document.getElementById(`${p}-combobox`);
         const input = document.getElementById(`${p}-search`);
-        const listbox = document.getElementById(`${p}-listbox`);
         const clearBtn = document.getElementById(`${p}-clear`);
         const toggleBtn = document.getElementById(`${p}-toggle`);
-        const combobox = document.getElementById(`${p}-combobox`);
+        const listbox = document.getElementById(`${p}-listbox`);
         const qtyInput = document.getElementById(`${p}-qty`);
         const noteInput = document.getElementById(`${p}-note`);
-
-        if (!input || !listbox) return;
+        const curQtyEl = document.getElementById(`${p}-cur-qty`);
+        const afterAddEl = document.getElementById(`${p}-after-add`);
+        const afterMinusEl = document.getElementById(`${p}-after-minus`);
+        const actionBtns = card.querySelectorAll('.btn-stock-action');
 
         let activeIndex = -1;
         let currentMatches = [];
+        let isSubmitting = false;
+
+        function updateSelectionUI() {
+          const sel = items.find(i => i.id === selectedItemId) || null;
+          if (sel) {
+            selCode.textContent = sel.code;
+            selName.textContent = sel.name;
+            selPill.classList.remove('hidden');
+          } else {
+            selPill.classList.add('hidden');
+            selCode.textContent = '';
+            selName.textContent = '';
+          }
+          updatePreviewBox();
+        }
+
+        function updatePreviewBox() {
+          if (isPhone || !curQtyEl || !afterAddEl || !afterMinusEl) return;
+          const sel = items.find(i => i.id === selectedItemId);
+          const raw = parseInt(qtyInput.value, 10);
+          if (!sel) {
+            curQtyEl.textContent = '—';
+            afterAddEl.textContent = '—';
+            afterMinusEl.textContent = '—';
+            return;
+          }
+          curQtyEl.textContent = sel.quantity;
+          if (!Number.isInteger(raw) || raw < 1) {
+            afterAddEl.textContent = 'Enter qty ≥ 1';
+            afterMinusEl.textContent = 'Enter qty ≥ 1';
+            return;
+          }
+          afterAddEl.textContent = `${sel.quantity} → ${sel.quantity + raw}`;
+          const nextMin = sel.quantity - raw;
+          afterMinusEl.textContent = nextMin < 0 ? 'Insufficient' : `${sel.quantity} → ${nextMin}`;
+        }
 
         function renderDropdown(query) {
           currentMatches = rankAndFilterItems(query);
-          activeIndex = currentMatches.length > 0 ? 0 : -1;
+          if (currentMatches.length === 0) {
+            activeIndex = -1;
+          } else if (activeIndex < 0 || activeIndex >= currentMatches.length) {
+            activeIndex = 0;
+          }
 
-          if (clearBtn) clearBtn.classList.toggle('hidden', !input.value);
+          clearBtn.classList.toggle('hidden', !input.value);
 
           if (currentMatches.length === 0) {
+            input.removeAttribute('aria-activedescendant');
             listbox.innerHTML = `
-              <div class="px-3 py-4 text-center space-y-2">
-                <div class="text-xs font-medium" style="color: var(--text-muted);">No matching stock items found</div>
-                ${!isPhone ? `
-                  <button type="button" id="${p}-quick-create" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border"
-                          style="background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);">
-                    + Create New Item
-                  </button>
-                ` : ''}
+              <div class="px-3 py-4 text-center space-y-2.5">
+                <div class="text-xs font-medium" style="color: var(--text-muted);">No matching container items found</div>
+                <button type="button" id="${p}-quick-create" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition"
+                        style="background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);">
+                  + Create New Item
+                </button>
               </div>
             `;
             const qc = document.getElementById(`${p}-quick-create`);
-            if (qc) {
-              qc.addEventListener('mousedown', e => {
-                e.preventDefault();
-                closeDropdown();
-                openItemModal('', input.value.trim());
-              });
-            }
+            qc?.addEventListener('mousedown', e => {
+              e.preventDefault();
+              const typed = input.value.trim();
+              closeDropdown();
+              openItemModal('', typed, isPhone ? 'Phone' : 'Desktop');
+            });
             return;
           }
 
           listbox.innerHTML = currentMatches.map((item, idx) => {
             const st = getStatus(item);
             const dotColor = st === 'out' ? 'var(--row-out-border)' : st === 'low' ? 'var(--row-low-border)' : 'var(--add-bg)';
+            const qtyColor = st === 'out' ? 'var(--badge-out-text)' : st === 'low' ? 'var(--badge-low-text)' : 'var(--text-secondary)';
             const rightSide = isPhone
-              ? '' // STRICT PHONE RULE: No stock counts or status dots!
+              ? '' // STRICT PHONE RULE: Never display existing quantities or statuses!
               : `
                 <div class="flex items-center gap-1.5 shrink-0">
                   <span class="w-2 h-2 rounded-full" style="background: ${dotColor};"></span>
                   <span class="font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded"
-                        style="background: var(--input-bg); color: ${st === 'out' ? 'var(--badge-out-text)' : st === 'low' ? 'var(--badge-low-text)' : 'var(--text-secondary)'};">${item.quantity}</span>
+                        style="background: var(--input-bg); color: ${qtyColor};">${item.quantity}</span>
                 </div>
               `;
 
             return `
-              <div role="option"
-                   data-idx="${idx}"
+              <div id="${p}-opt-${idx}"
+                   role="option"
+                   aria-selected="${idx === activeIndex}"
                    data-id="${esc(item.id)}"
-                   class="combobox-option ${idx === activeIndex ? 'active' : ''} px-3 py-2.5 rounded-lg cursor-pointer flex items-center justify-between gap-2">
-                <div class="min-w-0 flex items-center gap-2">
+                   class="combobox-option ${idx === activeIndex ? 'active' : ''} px-3 py-2.5 rounded-lg cursor-pointer flex items-center justify-between gap-2 min-w-0">
+                <div class="min-w-0 flex items-center gap-2 flex-1">
                   <span class="font-mono-num text-xs font-bold px-1.5 py-0.5 rounded shrink-0"
                         style="background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--accent);">${highlightMatch(item.code, query)}</span>
                   <span class="text-xs font-medium truncate">${highlightMatch(item.name, query)}</span>
@@ -1621,6 +1934,10 @@ on conflict (code) do nothing;</pre>
               </div>
             `;
           }).join('');
+
+          if (activeIndex >= 0) {
+            input.setAttribute('aria-activedescendant', `${p}-opt-${activeIndex}`);
+          }
 
           listbox.querySelectorAll('.combobox-option').forEach(opt => {
             opt.addEventListener('mousedown', e => {
@@ -1639,13 +1956,19 @@ on conflict (code) do nothing;</pre>
         function closeDropdown() {
           listbox.classList.add('hidden');
           input.setAttribute('aria-expanded', 'false');
+          input.removeAttribute('aria-activedescendant');
         }
 
         function updateActiveHighlight() {
           const opts = listbox.querySelectorAll('.combobox-option');
           opts.forEach((opt, i) => {
-            opt.classList.toggle('active', i === activeIndex);
-            if (i === activeIndex) opt.scrollIntoView({ block: 'nearest' });
+            const isActive = i === activeIndex;
+            opt.classList.toggle('active', isActive);
+            opt.setAttribute('aria-selected', String(isActive));
+            if (isActive) {
+              opt.scrollIntoView({ block: 'nearest' });
+              input.setAttribute('aria-activedescendant', opt.id);
+            }
           });
         }
 
@@ -1653,13 +1976,28 @@ on conflict (code) do nothing;</pre>
           selectedItemId = id;
           closeDropdown();
           input.value = '';
-          if (clearBtn) clearBtn.classList.add('hidden');
-          mountAllForms();
+          clearBtn.classList.add('hidden');
+          syncAllFormsSelection();
           renderTable();
         }
 
-        input.addEventListener('focus', openDropdown);
-        input.addEventListener('input', openDropdown);
+        function refreshIfOpen() {
+          if (!listbox.classList.contains('hidden')) {
+            renderDropdown(input.value);
+          }
+        }
+
+        // Event bindings (attached ONCE per instance — no leaks)
+        input.addEventListener('focus', () => {
+          openDropdown();
+          if (isPhone) {
+            setTimeout(() => combobox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150);
+          }
+        });
+        input.addEventListener('input', () => {
+          activeIndex = 0;
+          openDropdown();
+        });
 
         input.addEventListener('keydown', e => {
           const isOpen = !listbox.classList.contains('hidden');
@@ -1687,13 +2025,14 @@ on conflict (code) do nothing;</pre>
           }
         });
 
-        clearBtn?.addEventListener('click', () => {
+        clearBtn.addEventListener('click', () => {
           input.value = '';
+          activeIndex = 0;
           input.focus();
           openDropdown();
         });
 
-        toggleBtn?.addEventListener('click', () => {
+        toggleBtn.addEventListener('click', () => {
           if (listbox.classList.contains('hidden')) {
             input.focus();
             openDropdown();
@@ -1702,42 +2041,51 @@ on conflict (code) do nothing;</pre>
           }
         });
 
-        document.addEventListener('click', e => {
-          if (combobox && !combobox.contains(e.target)) closeDropdown();
-        });
-
-        // Change button on selected pill
-        document.querySelector(`[data-change-item="${p}"]`)?.addEventListener('click', () => {
+        changeBtn.addEventListener('click', () => {
           input.focus();
           openDropdown();
         });
 
-        // Stepper & Presets
-        document.querySelectorAll(`.btn-step[data-p="${p}"]`).forEach(btn => {
+        newItemLink?.addEventListener('click', () => {
+          closeDropdown();
+          openItemModal('', input.value.trim(), 'Phone');
+        });
+
+        // Quantity stepper & presets
+        card.querySelectorAll('.btn-step').forEach(btn => {
           btn.addEventListener('click', () => {
             const step = parseInt(btn.dataset.step, 10);
-            const cur = parseInt(qtyInput.value, 10) || 1;
-            qtyInput.value = Math.max(1, cur + step);
-            updateDesktopPreviewBox();
+            const cur = parseInt(qtyInput.value, 10);
+            const base = Number.isInteger(cur) && cur >= 1 ? cur : (step > 0 ? 0 : 1);
+            qtyInput.value = String(Math.max(1, Math.min(MAX_QTY, base + step)));
+            updatePreviewBox();
           });
         });
 
-        document.querySelectorAll(`.btn-preset[data-p="${p}"]`).forEach(btn => {
+        card.querySelectorAll('.btn-preset').forEach(btn => {
           btn.addEventListener('click', () => {
             qtyInput.value = btn.dataset.preset;
-            updateDesktopPreviewBox();
+            updatePreviewBox();
           });
         });
 
-        qtyInput?.addEventListener('input', updateDesktopPreviewBox);
+        qtyInput.addEventListener('input', () => {
+          const val = parseInt(qtyInput.value, 10);
+          if (Number.isInteger(val) && val > MAX_QTY) {
+            qtyInput.value = String(MAX_QTY);
+          }
+          updatePreviewBox();
+        });
 
-        // Add / Minus Actions
-        document.querySelectorAll(`.btn-stock-action[data-p="${p}"]`).forEach(btn => {
+        // Add / Minus stock actions (with in-flight lock to prevent double-submit)
+        actionBtns.forEach(btn => {
           btn.addEventListener('click', async () => {
+            if (isSubmitting) return;
+
             const action = btn.dataset.action;
             const source = btn.dataset.source;
             const amount = parseInt(qtyInput.value, 10);
-            const note = noteInput ? noteInput.value.trim() : '';
+            const note = noteInput.value.trim();
 
             if (!selectedItemId) {
               showToast('Please select a container stock item first', 'error');
@@ -1745,31 +2093,74 @@ on conflict (code) do nothing;</pre>
               openDropdown();
               return;
             }
-            if (!Number.isInteger(amount) || amount < 1) {
-              showToast('Please enter a valid quantity (1 or more)', 'error');
+            if (!Number.isInteger(amount) || amount < 1 || amount > MAX_QTY) {
+              showToast(`Please enter a whole number between 1 and ${MAX_QTY}`, 'error');
+              qtyInput.focus();
               return;
             }
 
-            const delta = action === 'add' ? amount : -amount;
-            const res = await adjustStock(selectedItemId, delta, note, source);
-            if (!res.ok) {
-              showToast(res.error, 'error');
-              return;
-            }
+            isSubmitting = true;
+            actionBtns.forEach(b => { b.disabled = true; });
+            const origText = btn.textContent;
+            btn.textContent = 'SAVING...';
 
-            // Strictly hide new totals on Phone!
-            const msg = source === 'Phone'
-              ? `${delta > 0 ? `Added +${amount} to` : `Removed ${amount} from`} ${res.item.code}`
-              : `${delta > 0 ? `Added +${amount} to` : `Removed ${amount} from`} ${res.item.code} (New total: ${res.newQty})`;
-
-            showToast(msg, delta > 0 ? 'success' : 'info', async () => {
-              const undoRes = await adjustStock(res.item.id, -delta, 'Undo adjustment', source);
-              if (undoRes.ok) {
-                showToast(`Undid adjustment on ${res.item.code}`, 'info');
+            try {
+              const delta = action === 'add' ? amount : -amount;
+              const res = await adjustStock(selectedItemId, delta, note, source);
+              if (!res.ok) {
+                showToast(res.error, 'error');
+                return;
               }
-            });
+
+              // Strictly hide new totals on Phone!
+              const verb = delta > 0 ? `Added +${amount} to` : `Removed ${amount} from`;
+              const msg = source === 'Phone'
+                ? `${verb} ${res.item.code}`
+                : `${verb} ${res.item.code} (New total: ${res.newQty})`;
+
+              showToast(msg, delta > 0 ? 'success' : 'info', async () => {
+                const undoRes = await adjustStock(res.item.id, -delta, 'Undo adjustment', source);
+                if (undoRes.ok) {
+                  showToast(`Undid adjustment on ${res.item.code}`, 'info');
+                } else {
+                  showToast(undoRes.error || 'Could not undo adjustment', 'error');
+                }
+              });
+            } finally {
+              btn.textContent = origText;
+              actionBtns.forEach(b => { b.disabled = false; });
+              isSubmitting = false;
+            }
           });
         });
+
+        updateSelectionUI();
+
+        return {
+          mode,
+          combobox,
+          card,
+          closeDropdown,
+          updateSelectionUI,
+          refreshIfOpen,
+          pulse() {
+            card.classList.remove('panel-pulse');
+            void card.offsetWidth;
+            card.classList.add('panel-pulse');
+          },
+        };
+      }
+
+      function syncAllFormsSelection() {
+        formControllers.forEach(fc => fc.updateSelectionUI());
+      }
+
+      function refreshOpenDropdowns() {
+        formControllers.forEach(fc => fc.refreshIfOpen());
+      }
+
+      function closeAllDropdowns() {
+        formControllers.forEach(fc => fc.closeDropdown());
       }
 
       // -------------------------------------------------------------------
@@ -1777,22 +2168,27 @@ on conflict (code) do nothing;</pre>
       // -------------------------------------------------------------------
       function renderKPIsAndPills() {
         const totalTypes = items.length;
-        const totalUnits = items.reduce((s, i) => s + (Number(i.quantity) || 0), 0);
+        const totalUnits = items.reduce((s, i) => s + i.quantity, 0);
         const healthyCount = items.filter(i => getStatus(i) === 'healthy').length;
         const lowCount = items.filter(i => getStatus(i) === 'low').length;
         const outCount = items.filter(i => getStatus(i) === 'out').length;
 
-        document.getElementById('kpi-types').textContent = totalTypes;
-        document.getElementById('kpi-units').textContent = totalUnits;
-        document.getElementById('kpi-low').textContent = lowCount;
-        document.getElementById('kpi-out').textContent = outCount;
+        const elTypes = document.getElementById('kpi-types');
+        const elUnits = document.getElementById('kpi-units');
+        const elHealthySub = document.getElementById('kpi-healthy-sub');
+        const elLow = document.getElementById('kpi-low');
+        const elOut = document.getElementById('kpi-out');
 
-        // KPI active ring
-        document.querySelectorAll('.kpi-card').forEach(card => {
+        if (elTypes) elTypes.textContent = totalTypes;
+        if (elUnits) elUnits.textContent = totalUnits;
+        if (elHealthySub) elHealthySub.textContent = `${healthyCount} healthy ${healthyCount === 1 ? 'type' : 'types'}`;
+        if (elLow) elLow.textContent = lowCount;
+        if (elOut) elOut.textContent = outCount;
+
+        document.querySelectorAll('.kpi-card[data-kpi-filter]').forEach(card => {
           card.classList.toggle('active', card.dataset.kpiFilter === activeFilter);
         });
 
-        // Filter pills
         const counts = { all: totalTypes, healthy: healthyCount, low: lowCount, out: outCount };
         document.querySelectorAll('.filter-pill').forEach(pill => {
           const f = pill.dataset.filter;
@@ -1818,7 +2214,7 @@ on conflict (code) do nothing;</pre>
         if (!tbody || !empty) return;
 
         const q = tableSearch.trim().toLowerCase();
-        let list = items.filter(item => {
+        const list = items.filter(item => {
           const st = getStatus(item);
           if (activeFilter === 'healthy' && st !== 'healthy') return false;
           if (activeFilter === 'low' && st !== 'low') return false;
@@ -1831,7 +2227,6 @@ on conflict (code) do nothing;</pre>
           return true;
         });
 
-        // Sort
         const statusRank = { out: 0, low: 1, healthy: 2 };
         list.sort((a, b) => {
           if (sortBy === 'name') return a.name.localeCompare(b.name);
@@ -1871,12 +2266,12 @@ on conflict (code) do nothing;</pre>
           const flashCls = item.id === lastFlashedId ? 'row-flash' : '';
 
           return `
-            <tr data-row-id="${esc(item.id)}" class="stock-row state-${st} ${selectedCls} ${flashCls} cursor-pointer" style="border-bottom: 1px solid var(--border-subtle);">
+            <tr data-row-id="${esc(item.id)}" class="stock-row state-${st} ${selectedCls} ${flashCls} cursor-pointer">
               <td class="py-3.5 pl-4 pr-3 whitespace-nowrap">
                 <span class="font-mono-num text-xs font-bold px-2 py-1 rounded-md border"
                       style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--accent);">${esc(item.code)}</span>
               </td>
-              <td class="py-3.5 px-3">
+              <td class="py-3.5 px-3 min-w-[160px]">
                 <div class="font-semibold">${esc(item.name)}</div>
                 <div class="text-[11px]" style="color: var(--text-muted);">${esc(item.category || 'Dry')} · Min alert: ${item.low_threshold}</div>
               </td>
@@ -1891,10 +2286,10 @@ on conflict (code) do nothing;</pre>
               <td class="py-3.5 px-3 whitespace-nowrap">${badge}</td>
               <td class="py-3.5 pl-2 pr-4 text-right whitespace-nowrap" data-no-row-select="true">
                 <div class="inline-flex items-center gap-1">
-                  <button type="button" data-edit="${esc(item.id)}" class="p-2 rounded-lg cursor-pointer transition" style="color: var(--text-muted);" title="Edit item">
+                  <button type="button" data-edit="${esc(item.id)}" class="icon-btn p-2 rounded-lg cursor-pointer" title="Edit item" aria-label="Edit ${esc(item.code)}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                   </button>
-                  <button type="button" data-del="${esc(item.id)}" class="p-2 rounded-lg cursor-pointer transition" style="color: var(--text-muted);" title="Delete item">
+                  <button type="button" data-del="${esc(item.id)}" class="icon-btn danger p-2 rounded-lg cursor-pointer" title="Delete item" aria-label="Delete ${esc(item.code)}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                   </button>
                 </div>
@@ -1903,28 +2298,23 @@ on conflict (code) do nothing;</pre>
           `;
         }).join('');
 
-        // Clear flash marker after paint
         if (lastFlashedId) setTimeout(() => { lastFlashedId = ''; }, 1200);
 
-        // Row click selects into Stock Update form
         tbody.querySelectorAll('tr[data-row-id]').forEach(tr => {
           tr.addEventListener('click', e => {
             if (e.target.closest('[data-no-row-select="true"]')) return;
             selectedItemId = tr.dataset.rowId;
-            mountAllForms();
+            syncAllFormsSelection();
             renderTable();
-            const card = document.getElementById('f-desktop-card');
-            if (card) {
-              card.classList.remove('panel-pulse');
-              void card.offsetWidth;
-              card.classList.add('panel-pulse');
-            }
+            const desktopCtrl = formControllers.find(fc => fc.mode === 'desktop');
+            desktopCtrl?.pulse();
           });
         });
 
         tbody.querySelectorAll('[data-edit]').forEach(btn => {
-          btn.addEventListener('click', () => openItemModal(btn.dataset.edit));
+          btn.addEventListener('click', () => openItemModal(btn.dataset.edit, '', 'Desktop'));
         });
+
         tbody.querySelectorAll('[data-del]').forEach(btn => {
           btn.addEventListener('click', () => {
             const item = items.find(i => i.id === btn.dataset.del);
@@ -1951,36 +2341,43 @@ on conflict (code) do nothing;</pre>
         empty.classList.add('hidden');
 
         tbody.innerHTML = logs.slice(0, 12).map(log => {
-          const isAdd = log.delta > 0;
+          const isAdd = Number(log.delta) > 0;
           const badge = isAdd
             ? `<span class="font-mono-num font-bold px-2 py-0.5 rounded-full border" style="background: var(--add-soft); color: var(--add-text); border-color: var(--add-border);">+${log.delta}</span>`
             : `<span class="font-mono-num font-bold px-2 py-0.5 rounded-full border" style="background: var(--minus-soft); color: var(--minus-text); border-color: var(--minus-border);">${log.delta}</span>`;
           return `
-            <tr style="border-bottom: 1px solid var(--border-subtle);">
-              <td class="py-2.5 pl-5 pr-3 font-mono-num whitespace-nowrap" style="color: var(--text-muted);">${esc(formatTime(log.created_at))}</td>
+            <tr class="data-row">
+              <td class="py-2.5 pl-5 pr-3 font-mono-num whitespace-nowrap" style="color: var(--text-muted);">${esc(formatLogTime(log.created_at))}</td>
               <td class="py-2.5 px-3">
                 <span class="font-mono-num font-bold" style="color: var(--accent);">${esc(log.item_code)}</span>
                 <span class="ml-1" style="color: var(--text-secondary);">${esc(log.item_name)}</span>
               </td>
               <td class="py-2.5 px-3 text-right whitespace-nowrap">${badge}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num font-bold">${log.new_quantity}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold">${Number(log.new_quantity) ?? 0}</td>
               <td class="py-2.5 px-3 hidden sm:table-cell" style="color: var(--text-muted);">${esc(log.source || 'Desktop')}</td>
-              <td class="py-2.5 pl-3 pr-5 truncate max-w-[160px]" style="color: var(--text-secondary);">${esc(log.note || '—')}</td>
+              <td class="py-2.5 pl-3 pr-5 truncate max-w-[160px]" style="color: var(--text-secondary);" title="${esc(log.note || '')}">${esc(log.note || '—')}</td>
             </tr>
           `;
         }).join('');
       }
 
-      function renderAll() {
+      // Updates all data views without rebuilding forms (keeps typing intact)
+      function renderDataViews() {
         renderKPIsAndPills();
         renderTable();
         renderActivity();
-        mountAllForms();
+        syncAllFormsSelection();
+        refreshOpenDropdowns();
       }
 
       // -------------------------------------------------------------------
       // 10. MODALS & CSV EXPORT
       // -------------------------------------------------------------------
+      function isModalOpen(id) {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains('hidden'));
+      }
+
       function openModal(id) {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1993,6 +2390,9 @@ on conflict (code) do nothing;</pre>
         if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
+        if (id === 'confirm-modal') {
+          pendingConfirmCallback = null;
+        }
       }
 
       function openConfirm(title, message, onOk) {
@@ -2002,30 +2402,48 @@ on conflict (code) do nothing;</pre>
         openModal('confirm-modal');
       }
 
-      function openItemModal(editId = '', prefillQuery = '') {
+      function openItemModal(editId = '', prefillQuery = '', source = 'Desktop') {
+        itemModalSource = source;
         const err = document.getElementById('item-form-error');
         err.classList.add('hidden');
+
+        const titleEl = document.getElementById('item-modal-title');
+        const qtyLabel = document.getElementById('item-qty-label');
+        const codeEl = document.getElementById('item-code');
+        const nameEl = document.getElementById('item-name');
+        const catEl = document.getElementById('item-category');
+        const qtyEl = document.getElementById('item-qty');
+        const lowEl = document.getElementById('item-low');
 
         if (editId) {
           const item = items.find(i => i.id === editId);
           if (!item) return;
-          document.getElementById('item-modal-title').textContent = 'Edit Container Stock Item';
+          titleEl.textContent = 'Edit Container Stock Item';
+          qtyLabel.textContent = 'Quantity';
           document.getElementById('item-edit-id').value = item.id;
-          document.getElementById('item-code').value = item.code;
-          document.getElementById('item-name').value = item.name;
-          document.getElementById('item-category').value = item.category || 'Dry';
-          document.getElementById('item-qty').value = item.quantity;
-          document.getElementById('item-low').value = item.low_threshold;
+          codeEl.value = item.code;
+          nameEl.value = item.name;
+          catEl.value = item.category || 'Dry';
+          qtyEl.value = String(item.quantity);
+          lowEl.value = String(item.low_threshold);
         } else {
-          document.getElementById('item-modal-title').textContent = 'New Container Stock Item';
+          const q = (prefillQuery || '').trim();
+          const looksLikeCode = q.length > 0 && q.length <= 14 && !q.includes(' ');
+          titleEl.textContent = 'New Container Stock Item';
+          qtyLabel.textContent = source === 'Phone' ? 'Starting Qty' : 'Quantity';
           document.getElementById('item-edit-id').value = '';
-          document.getElementById('item-code').value = prefillQuery && prefillQuery.length <= 12 ? prefillQuery.toUpperCase() : '';
-          document.getElementById('item-name').value = prefillQuery && prefillQuery.length > 12 ? prefillQuery : '';
-          document.getElementById('item-category').value = 'Dry';
-          document.getElementById('item-qty').value = 0;
-          document.getElementById('item-low').value = 5;
+          codeEl.value = looksLikeCode ? q.toUpperCase() : '';
+          nameEl.value = q && !looksLikeCode ? q : '';
+          catEl.value = 'Dry';
+          qtyEl.value = '0';
+          lowEl.value = '5';
         }
+
         openModal('item-modal');
+        setTimeout(() => {
+          if (!codeEl.value) codeEl.focus();
+          else nameEl.focus();
+        }, 60);
       }
 
       function switchSetupTab(tabName) {
@@ -2040,16 +2458,17 @@ on conflict (code) do nothing;</pre>
       }
 
       function exportCSV() {
-        const headers = ['Code', 'Name', 'Category', 'Quantity', 'Low Threshold', 'Status'];
+        const headers = ['Code', 'Name', 'Category', 'Quantity', 'Low Threshold', 'Status', 'Updated At'];
         const rows = items.map(i => [
-          i.code,
-          `"${String(i.name).replace(/"/g, '""')}"`,
-          i.category || 'Dry',
-          i.quantity,
-          i.low_threshold,
-          getStatus(i).toUpperCase(),
+          csvCell(i.code),
+          csvCell(i.name),
+          csvCell(i.category || 'Dry'),
+          csvCell(i.quantity),
+          csvCell(i.low_threshold),
+          csvCell(getStatus(i).toUpperCase()),
+          csvCell(i.updated_at || ''),
         ]);
-        const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const csv = [headers.map(csvCell).join(','), ...rows.map(r => r.join(','))].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2062,60 +2481,128 @@ on conflict (code) do nothing;</pre>
         showToast('Exported fleet-container-stock.csv', 'success');
       }
 
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch { /* fall through to legacy fallback */ }
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
       // -------------------------------------------------------------------
       // 11. EVENT WIRING & BOOT
       // -------------------------------------------------------------------
       document.addEventListener('DOMContentLoaded', () => {
         // Initialize saved theme (default dark)
-        const savedTheme = localStorage.getItem(LS_THEME) || 'dark';
+        let savedTheme = 'dark';
+        try { savedTheme = localStorage.getItem(LS_THEME) || 'dark'; } catch { /* ignore */ }
         applyTheme(savedTheme);
 
+        // Initialize persistent form controllers ONCE (no listener leaks)
+        const desktopCtrl = initFormInstance('desktop-form-mount', 'desktop');
+        const phoneCtrl   = initFormInstance('phone-form-mount', 'phone');
+        const previewCtrl = initFormInstance('preview-form-mount', 'preview');
+        if (desktopCtrl) formControllers.push(desktopCtrl);
+        if (phoneCtrl) formControllers.push(phoneCtrl);
+        if (previewCtrl) formControllers.push(previewCtrl);
+
+        // Single global outside-click handler for all combobox dropdowns
+        document.addEventListener('click', e => {
+          formControllers.forEach(fc => {
+            if (!fc.combobox.contains(e.target)) fc.closeDropdown();
+          });
+        });
+
+        // Theme toggles
         document.getElementById('desktop-theme-toggle')?.addEventListener('click', toggleTheme);
         document.getElementById('phone-theme-toggle')?.addEventListener('click', toggleTheme);
         document.getElementById('preview-theme-toggle')?.addEventListener('click', toggleTheme);
 
+        // New Item buttons (Desktop, Phone, Preview)
+        document.getElementById('btn-new-item')?.addEventListener('click', () => openItemModal('', '', 'Desktop'));
+        document.getElementById('phone-new-item')?.addEventListener('click', () => openItemModal('', '', 'Phone'));
+        document.getElementById('preview-new-item')?.addEventListener('click', () => openItemModal('', '', 'Phone'));
+
         // Phone Preview modal
         document.getElementById('btn-open-phone-preview')?.addEventListener('click', () => {
           document.body.classList.add('preview-active');
-          mountAllForms();
+          syncAllFormsSelection();
         });
         document.getElementById('btn-close-phone-preview')?.addEventListener('click', () => {
+          closeAllDropdowns();
           document.body.classList.remove('preview-active');
+        });
+        document.getElementById('phone-preview-modal')?.addEventListener('click', e => {
+          if (e.target.id === 'phone-preview-modal') {
+            closeAllDropdowns();
+            document.body.classList.remove('preview-active');
+          }
         });
 
         // Demo Banner
         document.getElementById('btn-dismiss-banner')?.addEventListener('click', () => {
-          const b = document.getElementById('demo-banner');
-          if (b) {
-            b.dataset.dismissed = '1';
-            b.classList.add('hidden');
-          }
+          try { sessionStorage.setItem(SS_BANNER, '1'); } catch { /* ignore */ }
+          document.getElementById('demo-banner')?.classList.add('hidden');
         });
         document.getElementById('btn-banner-connect')?.addEventListener('click', () => {
           switchSetupTab('conn');
           openModal('setup-modal');
         });
 
-        // Header buttons
-        document.getElementById('btn-new-item')?.addEventListener('click', () => openItemModal());
+        // Header actions
         document.getElementById('btn-export-csv')?.addEventListener('click', exportCSV);
         document.getElementById('btn-open-setup')?.addEventListener('click', () => {
-          document.getElementById('sb-url').value = localStorage.getItem(LS_SB_URL) || '';
-          document.getElementById('sb-key').value = localStorage.getItem(LS_SB_KEY) || '';
+          try {
+            document.getElementById('sb-url').value = localStorage.getItem(LS_SB_URL) || '';
+            document.getElementById('sb-key').value = localStorage.getItem(LS_SB_KEY) || '';
+          } catch { /* ignore */ }
+          document.getElementById('sb-error').classList.add('hidden');
           switchSetupTab('conn');
           openModal('setup-modal');
         });
 
-        // Modal close buttons
+        // Modal close buttons & backdrop click close
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
+        ['item-modal', 'confirm-modal', 'setup-modal'].forEach(id => {
+          document.getElementById(id)?.addEventListener('click', e => {
+            if (e.target.id === id) closeModal(id);
+          });
+        });
+
+        // Escape key closes topmost open modal / preview
+        document.addEventListener('keydown', e => {
+          if (e.key !== 'Escape') return;
+          if (isModalOpen('confirm-modal')) return closeModal('confirm-modal');
+          if (isModalOpen('item-modal')) return closeModal('item-modal');
+          if (isModalOpen('setup-modal')) return closeModal('setup-modal');
+          if (document.body.classList.contains('preview-active')) {
+            closeAllDropdowns();
+            document.body.classList.remove('preview-active');
+          }
+        });
 
         // Confirm modal action
-        document.getElementById('btn-confirm-ok')?.addEventListener('click', () => {
-          if (typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
-          pendingConfirmCallback = null;
+        document.getElementById('btn-confirm-ok')?.addEventListener('click', async () => {
+          const cb = pendingConfirmCallback;
           closeModal('confirm-modal');
+          if (typeof cb === 'function') await cb();
         });
 
         // Setup Tabs
@@ -2123,13 +2610,24 @@ on conflict (code) do nothing;</pre>
           tab.addEventListener('click', () => switchSetupTab(tab.dataset.tab));
         });
 
-        // KPI & Filter Pills
-        document.querySelectorAll('.kpi-card').forEach(card => {
+        // KPI cards & filter pills
+        document.querySelectorAll('.kpi-card[data-kpi-filter]').forEach(card => {
           card.addEventListener('click', () => {
             activeFilter = card.dataset.kpiFilter;
             renderKPIsAndPills();
             renderTable();
           });
+        });
+
+        document.getElementById('kpi-units-card')?.addEventListener('click', () => {
+          activeFilter = 'all';
+          tableSearch = '';
+          const searchEl = document.getElementById('table-search');
+          const clearEl = document.getElementById('table-search-clear');
+          if (searchEl) searchEl.value = '';
+          clearEl?.classList.add('hidden');
+          renderKPIsAndPills();
+          renderTable();
         });
 
         document.querySelectorAll('.filter-pill').forEach(pill => {
@@ -2140,8 +2638,21 @@ on conflict (code) do nothing;</pre>
           });
         });
 
-        document.getElementById('table-search')?.addEventListener('input', e => {
+        // Desktop table search + clear button + sort
+        const tableSearchInput = document.getElementById('table-search');
+        const tableSearchClear = document.getElementById('table-search-clear');
+        tableSearchInput?.addEventListener('input', e => {
           tableSearch = e.target.value;
+          tableSearchClear?.classList.toggle('hidden', !tableSearch);
+          renderTable();
+        });
+        tableSearchClear?.addEventListener('click', () => {
+          tableSearch = '';
+          if (tableSearchInput) {
+            tableSearchInput.value = '';
+            tableSearchInput.focus();
+          }
+          tableSearchClear.classList.add('hidden');
           renderTable();
         });
 
@@ -2150,32 +2661,68 @@ on conflict (code) do nothing;</pre>
           renderTable();
         });
 
-        // Item Form submit
+        // Item Form submit (shared across Desktop, Phone & Preview)
         document.getElementById('item-form')?.addEventListener('submit', async e => {
           e.preventDefault();
+          if (isSavingItem) return;
+
           const err = document.getElementById('item-form-error');
-          const res = await saveItem({
-            id: document.getElementById('item-edit-id').value.trim(),
-            code: document.getElementById('item-code').value,
-            name: document.getElementById('item-name').value,
-            category: document.getElementById('item-category').value,
-            quantity: Math.max(0, parseInt(document.getElementById('item-qty').value, 10) || 0),
-            low_threshold: Math.max(0, parseInt(document.getElementById('item-low').value, 10) || 0),
-          });
-          if (!res.ok) {
-            err.textContent = res.error;
+          const saveBtn = document.getElementById('btn-save-item');
+          err.classList.add('hidden');
+
+          const rawQty = document.getElementById('item-qty').value.trim();
+          const rawLow = document.getElementById('item-low').value.trim();
+          const qty = rawQty === '' ? 0 : parseInt(rawQty, 10);
+          const low = rawLow === '' ? 5 : parseInt(rawLow, 10);
+
+          if (!Number.isInteger(qty) || qty < 0 || qty > MAX_QTY) {
+            err.textContent = `Enter a valid quantity between 0 and ${MAX_QTY}.`;
             err.classList.remove('hidden');
             return;
           }
-          closeModal('item-modal');
-          showToast('Container stock item saved', 'success');
+          if (!Number.isInteger(low) || low < 0 || low > MAX_QTY) {
+            err.textContent = `Enter a valid low stock alert between 0 and ${MAX_QTY}.`;
+            err.classList.remove('hidden');
+            return;
+          }
+
+          isSavingItem = true;
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Saving...';
+
+          try {
+            const res = await saveItem({
+              id: document.getElementById('item-edit-id').value.trim(),
+              code: document.getElementById('item-code').value,
+              name: document.getElementById('item-name').value,
+              category: document.getElementById('item-category').value,
+              quantity: qty,
+              low_threshold: low,
+            });
+            if (!res.ok) {
+              err.textContent = res.error;
+              err.classList.remove('hidden');
+              return;
+            }
+            closeModal('item-modal');
+            const msg = itemModalSource === 'Phone'
+              ? `Added new item ${res.code}`
+              : (res.isNew ? `Added ${res.code} — ${res.name}` : `Updated ${res.code}`);
+            showToast(msg, 'success');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save Item';
+            isSavingItem = false;
+          }
         });
 
-        // Supabase connect form
+        // Supabase connect form (tests BEFORE saving credentials!)
         document.getElementById('supabase-form')?.addEventListener('submit', async e => {
           e.preventDefault();
           const errBox = document.getElementById('sb-error');
+          const connectBtn = document.getElementById('btn-sb-connect');
           errBox.classList.add('hidden');
+
           const url = document.getElementById('sb-url').value.trim();
           const key = document.getElementById('sb-key').value.trim();
           if (!url || !key) {
@@ -2183,62 +2730,77 @@ on conflict (code) do nothing;</pre>
             errBox.classList.remove('hidden');
             return;
           }
-          localStorage.setItem(LS_SB_URL, url);
-          localStorage.setItem(LS_SB_KEY, key);
-          const res = await initBackend();
-          if (!res.ok) {
-            errBox.textContent = res.error || 'Could not connect to Supabase.';
-            errBox.classList.remove('hidden');
-            return;
+
+          connectBtn.disabled = true;
+          connectBtn.textContent = 'Testing...';
+          try {
+            const res = await connectSupabaseCandidate(url, key);
+            if (!res.ok) {
+              errBox.textContent = res.error;
+              errBox.classList.remove('hidden');
+              return;
+            }
+            closeModal('setup-modal');
+            showToast('Connected to Supabase Live!', 'success');
+          } finally {
+            connectBtn.disabled = false;
+            connectBtn.textContent = 'Test & Connect';
           }
-          closeModal('setup-modal');
-          showToast('Connected to Supabase Live!', 'success');
         });
 
-        document.getElementById('btn-sb-disconnect')?.addEventListener('click', async () => {
-          localStorage.removeItem(LS_SB_URL);
-          localStorage.removeItem(LS_SB_KEY);
+        // Disconnect Supabase & tear down Realtime WebSocket properly
+        document.getElementById('btn-sb-disconnect')?.addEventListener('click', () => {
+          disconnectRealtime();
+          supabaseClient = null;
+          isLive = false;
+          try {
+            localStorage.removeItem(LS_SB_URL);
+            localStorage.removeItem(LS_SB_KEY);
+          } catch { /* ignore */ }
           document.getElementById('sb-url').value = '';
           document.getElementById('sb-key').value = '';
-          await initBackend();
+          document.getElementById('sb-error').classList.add('hidden');
+          updateConnUI();
+          loadDemo();
+          renderDataViews();
           showToast('Switched back to Demo Mode', 'info');
         });
 
+        // Reset Demo Data (Demo Mode only)
         document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
           openConfirm(
             'Reset Demo Data?',
             'This will restore all 12 sample container items and clear the activity log.',
             () => {
-              items = SEED_ITEMS.map(x => ({ ...x, updated_at: new Date().toISOString() }));
+              items = SEED_ITEMS.map(normalizeItem);
               logs = [];
               selectedItemId = '';
               saveDemo();
-              renderAll();
+              renderDataViews();
               showToast('Demo data reset to defaults', 'info');
             }
           );
         });
 
-        // Copy SQL using execCommand fallback for iFrames
-        document.getElementById('btn-copy-sql')?.addEventListener('click', () => {
+        // Copy SQL (modern Clipboard API with fallback)
+        document.getElementById('btn-copy-sql')?.addEventListener('click', async () => {
           const text = document.getElementById('sql-schema-code').textContent;
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('SQL schema copied to clipboard!', 'success');
+          const ok = await copyTextSafe(text);
+          if (ok) {
+            showToast('SQL schema copied to clipboard!', 'success');
+          } else {
+            showToast('Could not copy automatically — select and copy manually.', 'error');
+          }
         });
 
-        // Cross-tab Demo Mode sync
+        // Cross-tab Demo Mode & Theme sync
         window.addEventListener('storage', e => {
           if (!isLive && (e.key === LS_ITEMS || e.key === LS_LOGS)) {
             loadDemo();
-            renderAll();
+            renderDataViews();
           }
-          if (e.key === LS_THEME) {
-            applyTheme(e.newValue || 'dark');
+          if (e.key === LS_THEME && e.newValue) {
+            applyTheme(e.newValue);
           }
         });
 
