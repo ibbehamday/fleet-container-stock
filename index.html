@@ -13,6 +13,18 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <title>Fleet Container Stock</title>
 
+  <!-- Early capture so beforeinstallprompt is never missed during script load -->
+  <script>
+    window.__deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.__deferredInstallPrompt = e;
+      if (typeof window.__onInstallPromptReady === 'function') {
+        window.__onInstallPromptReady();
+      }
+    });
+  </script>
+
   <!-- Fonts: Outfit (Modern Sans) & JetBrains Mono (Codes & Tabular Numerics) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -246,7 +258,15 @@
       color: #ffffff;
     }
     .install-btn.ready-highlight {
-      box-shadow: 0 0 0 2px var(--accent-soft);
+      background: var(--add-soft);
+      border-color: var(--add-border);
+      color: var(--add-text);
+      box-shadow: 0 0 0 2px var(--add-soft);
+    }
+    .install-btn.ready-highlight:hover {
+      background: var(--add-bg);
+      border-color: var(--add-bg);
+      color: #ffffff;
     }
 
     .accent-btn {
@@ -858,10 +878,10 @@
   <!-- ===================================================================== -->
   <div id="shared-modals-layer">
 
-    <!-- MODAL: Install App (PWA) -->
+    <!-- MODAL: Install App (PWA Diagnostics + Shortcuts + OS Steps) -->
     <div id="install-modal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden my-auto" style="background: var(--card-elevated);">
-        <div class="px-5 py-4 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+      <div class="glass-card rounded-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden my-auto" style="background: var(--card-elevated);">
+        <div class="px-5 py-4 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border-subtle);">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
                  style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">
@@ -871,7 +891,7 @@
             </div>
             <div class="min-w-0">
               <h3 class="text-base font-bold truncate">Install Fleet Stock App</h3>
-              <p class="text-[11px]" style="color: var(--text-muted);">Works offline as a standalone app on Phone &amp; PC</p>
+              <p class="text-[11px]" style="color: var(--text-muted);">Add a shortcut to your Phone or PC screen</p>
             </div>
           </div>
           <button type="button" data-close-modal="install-modal" class="icon-btn p-1.5 rounded-lg cursor-pointer shrink-0" aria-label="Close modal">
@@ -879,32 +899,61 @@
           </button>
         </div>
 
-        <div class="p-4 sm:p-5 space-y-4">
-          <!-- Dynamic Prompt / Hosting Status Box -->
+        <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
+          <!-- Native One-Click Install Box (Shown when browser fires beforeinstallprompt) -->
           <div id="install-prompt-box" class="hidden rounded-xl p-3.5 border text-center space-y-2.5"
                style="background: var(--add-soft); border-color: var(--add-border);">
-            <p class="text-xs font-semibold" style="color: var(--add-text);">Ready to install on this device.</p>
+            <p class="text-xs font-semibold" style="color: var(--add-text);">One-click install is ready for this device.</p>
             <button type="button" id="btn-install-now" class="add-btn w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center justify-center gap-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
               </svg>
-              <span>Download &amp; Install Now</span>
+              <span>Install Shortcut Now</span>
             </button>
           </div>
 
+          <!-- Context Warnings (file://, iframe, in-app WebView) -->
           <div id="install-http-warning" class="hidden rounded-xl px-3.5 py-2.5 border text-xs leading-relaxed"
                style="background: var(--badge-low-bg); border-color: var(--badge-low-border); color: var(--badge-low-text);">
-            <strong>HTTPS required:</strong> Deploy <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and the icons on Netlify (HTTPS) to enable one-click installation on phones and PCs.
+            <strong>HTTPS required:</strong> Opening from <code>file://</code> disables one-tap install. Deploy your files to Netlify (HTTPS) and open that live link.
+          </div>
+
+          <div id="install-webview-warning" class="hidden rounded-xl px-3.5 py-2.5 border text-xs leading-relaxed"
+               style="background: var(--badge-low-bg); border-color: var(--badge-low-border); color: var(--badge-low-text);">
+            <strong>In-app browser / preview detected:</strong> Tap the menu and choose <strong>Open in Chrome</strong> or <strong>Open in Safari</strong> to install.
+          </div>
+
+          <!-- Live Install Readiness Check (Pinpoints exact missing PNG/manifest/SW issue) -->
+          <div id="install-diagnostics" class="rounded-xl p-3 border space-y-2"
+               style="background: var(--input-bg); border-color: var(--border-subtle);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold" style="color: var(--text-primary);">Why one-tap install isn't active yet</span>
+              <span id="diag-summary" class="text-[10px] font-semibold" style="color: var(--text-muted);">Checking...</span>
+            </div>
+            <div id="diag-list" class="grid grid-cols-1 gap-1.5 text-[11px]"></div>
+          </div>
+
+          <!-- PC Desktop Shortcut File Downloads (Fallback when browser blocks native prompt) -->
+          <div class="desktop-only-install-extras hidden md:block rounded-xl p-3 border space-y-2"
+               style="background: var(--input-bg); border-color: var(--border-subtle);">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold" style="color: var(--text-primary);">Direct PC Desktop Shortcut</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">Save this file to your Desktop to launch Fleet Stock with one click</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-dl-shortcut="windows" class="ghost-btn py-2 px-2.5 rounded-lg text-[11px] font-bold cursor-pointer">Windows (.url)</button>
+              <button type="button" data-dl-shortcut="mac" class="ghost-btn py-2 px-2.5 rounded-lg text-[11px] font-bold cursor-pointer">Mac (.webloc)</button>
+            </div>
           </div>
 
           <!-- Platform-Specific Install Steps -->
-          <div id="install-steps-list" class="space-y-2.5 text-xs leading-relaxed" style="color: var(--text-secondary);">
+          <div id="install-steps-list" class="space-y-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
             <div data-os-card="android" class="rounded-xl p-3 border space-y-1" style="background: var(--input-bg); border-color: var(--border-subtle);">
               <div class="font-bold flex items-center justify-between gap-2" style="color: var(--text-primary);">
                 <span>Android (Chrome / Edge)</span>
                 <span class="os-badge hidden text-[10px] font-bold px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent);">This device</span>
               </div>
-              <p>Tap <strong>Download &amp; Install Now</strong> above, or tap the browser menu <strong>⋮</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong>.</p>
+              <p>Tap menu <strong>⋮</strong> → <strong>Install app</strong> or <strong>Add to Home screen</strong>. (Once both PNG icons pass above, the top button pops up the installer directly.)</p>
             </div>
 
             <div data-os-card="ios" class="rounded-xl p-3 border space-y-1" style="background: var(--input-bg); border-color: var(--border-subtle);">
@@ -912,7 +961,7 @@
                 <span>iPhone &amp; iPad (Safari)</span>
                 <span class="os-badge hidden text-[10px] font-bold px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent);">This device</span>
               </div>
-              <p>Tap Safari's <strong>Share</strong> icon (square with upward arrow) → scroll down and tap <strong>Add to Home Screen</strong> → tap <strong>Add</strong>.</p>
+              <p>Apple blocks automatic install buttons on iOS. Tap Safari's <strong>Share</strong> icon (square with upward arrow) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
             </div>
 
             <div data-os-card="desktop" class="rounded-xl p-3 border space-y-1" style="background: var(--input-bg); border-color: var(--border-subtle);">
@@ -920,7 +969,7 @@
                 <span>PC / Mac (Chrome, Edge, Safari)</span>
                 <span class="os-badge hidden text-[10px] font-bold px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent);">This device</span>
               </div>
-              <p>In <strong>Chrome / Edge</strong>, click <strong>Download &amp; Install Now</strong> above or the install icon inside the right side of the address bar. In <strong>macOS Safari</strong>, choose <strong>File → Add to Dock</strong>.</p>
+              <p>In <strong>Chrome / Edge</strong>, click the install icon inside the right side of the address bar (or menu → <strong>Cast, save, and share → Install page as app</strong>). In <strong>macOS Safari</strong>, choose <strong>File → Add to Dock</strong>.</p>
             </div>
           </div>
 
@@ -928,7 +977,7 @@
           <div id="install-phone-link-row" class="rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-2"
                style="background: var(--input-bg); border-color: var(--border-subtle);">
             <div class="min-w-0">
-              <div class="text-[11px] font-bold" style="color: var(--text-primary);">Phone-Only Shortcut</div>
+              <div class="text-[11px] font-bold" style="color: var(--text-primary);">Phone-Only Shortcut Link</div>
               <div class="text-[11px] truncate" style="color: var(--text-muted);">Opens straight to Add / Minus form</div>
             </div>
             <button type="button" id="btn-copy-phone-url" class="ghost-btn px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer shrink-0">
@@ -939,14 +988,13 @@
           <!-- Desktop-Only: One-Click PNG Icon Pack Generator -->
           <div class="desktop-only-install-extras hidden md:block rounded-xl p-3 border space-y-2"
                style="background: var(--input-bg); border-color: var(--border-subtle);">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold" style="color: var(--text-primary);">App Icon Files (for GitHub / Netlify)</span>
-              <span class="text-[10px]" style="color: var(--text-muted);">Place in root folder</span>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold" style="color: var(--text-primary);">Missing PNG Icons? Download &amp; upload to GitHub root</span>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-dl-icon="192" class="ghost-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-num font-bold cursor-pointer">icon-192.png</button>
-              <button type="button" data-dl-icon="512" class="ghost-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-num font-bold cursor-pointer">icon-512.png</button>
-              <button type="button" data-dl-icon="180" class="ghost-btn py-1.5 px-2 rounded-lg text-[11px] font-mono-num font-bold cursor-pointer">apple-touch.png</button>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-dl-icon="192" class="ghost-btn py-1.5 px-2 rounded-lg text-[10px] font-mono-num font-bold cursor-pointer truncate">icon-192.png</button>
+              <button type="button" data-dl-icon="512" class="ghost-btn py-1.5 px-2 rounded-lg text-[10px] font-mono-num font-bold cursor-pointer truncate">icon-512.png</button>
+              <button type="button" data-dl-icon="180" class="ghost-btn py-1.5 px-2 rounded-lg text-[10px] font-mono-num font-bold cursor-pointer truncate">apple-touch-icon.png</button>
             </div>
           </div>
         </div>
@@ -1190,8 +1238,8 @@ on conflict (code) do nothing;</pre>
           <!-- Tab 3: GitHub & Netlify -->
           <div id="tab-deploy" class="setup-panel hidden space-y-3 text-xs leading-relaxed" style="color: var(--text-secondary);">
             <div class="rounded-xl p-3.5 border space-y-2" style="background: var(--input-bg); border-color: var(--border-subtle);">
-              <div class="font-bold" style="color: var(--text-primary);">Step 1: Push PWA Files to GitHub</div>
-              <p>Commit these files to the root of your repository:</p>
+              <div class="font-bold" style="color: var(--text-primary);">Step 1: Push ALL 7 Files to GitHub Root</div>
+              <p>One-tap install requires both PNG icons to be live on Netlify (not 404):</p>
               <p class="font-mono-num text-[11px]" style="color: var(--accent);">index.html · manifest.json · sw.js · icon.svg · icon-192.png · icon-512.png · apple-touch-icon.png</p>
               <div class="flex flex-wrap gap-2 pt-1">
                 <button type="button" data-dl-icon="192" class="ghost-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono-num font-bold cursor-pointer">Download icon-192.png</button>
@@ -1204,8 +1252,8 @@ on conflict (code) do nothing;</pre>
               <p>Import your GitHub repo in Netlify. Leave <strong>Build command</strong> blank and set <strong>Publish directory</strong> to <code>.</code> (root), then click <strong>Deploy</strong>. HTTPS is enabled automatically.</p>
             </div>
             <div class="rounded-xl p-3.5 border space-y-1.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
-              <div class="font-bold" style="color: var(--text-primary);">Step 3: Install on Phone &amp; PC</div>
-              <p>Open the live Netlify URL on PC or phone and click <strong>Install App</strong> in the top bar. For phone operators on tablets or larger phones, open <code>https://your-site.netlify.app/?mode=phone</code> before installing so it launches straight into the compact Add / Minus form.</p>
+              <div class="font-bold" style="color: var(--text-primary);">Step 3: One-Tap Install</div>
+              <p>Open the live Netlify URL in Chrome/Edge on PC or Android. Once both PNG icons are deployed, the <strong>Install App</strong> button turns green — clicking it pops up the native installer and adds the icon straight to your PC or phone screen.</p>
             </div>
           </div>
         </div>
@@ -1251,7 +1299,7 @@ on conflict (code) do nothing;</pre>
       ];
 
       // -------------------------------------------------------------------
-      // 2. APPLICATION STATE & EARLY PWA PROMPT CAPTURE
+      // 2. APPLICATION STATE & PWA EVENT HOOKS
       // -------------------------------------------------------------------
       let items = [];
       let logs = [];
@@ -1268,9 +1316,6 @@ on conflict (code) do nothing;</pre>
       let itemModalSource = 'Desktop';
       let isSavingItem = false;
 
-      // PWA install prompt captured early so we never miss Chrome/Edge event
-      let deferredInstallPrompt = null;
-
       const formControllers = [];
 
       // URL ?mode=phone support
@@ -1279,14 +1324,20 @@ on conflict (code) do nothing;</pre>
         document.body.classList.add('force-phone');
       }
 
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
+      function getDeferredPrompt() {
+        return window.__deferredInstallPrompt || null;
+      }
+
+      function setDeferredPrompt(val) {
+        window.__deferredInstallPrompt = val || null;
+      }
+
+      window.__onInstallPromptReady = () => {
         updateInstallUI();
-      });
+      };
 
       window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
+        setDeferredPrompt(null);
         closeModal('install-modal');
         updateInstallUI();
         showToast('Fleet Container Stock app installed!', 'success');
@@ -1409,12 +1460,35 @@ on conflict (code) do nothing;</pre>
         );
       }
 
+      function isInIframe() {
+        try {
+          return window.self !== window.top;
+        } catch {
+          return true;
+        }
+      }
+
+      function isInAppWebView() {
+        const ua = navigator.userAgent || '';
+        return /FBAN|FBAV|Instagram|WhatsApp|Line\/|wv\)|MicroMessenger/i.test(ua);
+      }
+
       function detectPlatform() {
         const ua = navigator.userAgent || '';
         const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         if (isIOS) return 'ios';
         if (/Android/i.test(ua)) return 'android';
         return 'desktop';
+      }
+
+      function getAppInstallUrl() {
+        try {
+          const u = new URL(window.location.href);
+          u.hash = '';
+          return u.toString();
+        } catch {
+          return '';
+        }
       }
 
       function getPhoneAppUrl() {
@@ -1429,11 +1503,11 @@ on conflict (code) do nothing;</pre>
       }
 
       // -------------------------------------------------------------------
-      // 4. PWA INSTALL LOGIC, SERVICE WORKER & PNG ICON GENERATOR
+      // 4. PWA INSTALL LOGIC, DIAGNOSTICS, SHORTCUTS & PNG ICON GENERATOR
       // -------------------------------------------------------------------
       function updateInstallUI() {
         const installed = isStandaloneMode();
-        const ready = Boolean(deferredInstallPrompt);
+        const ready = Boolean(getDeferredPrompt());
         const ids = ['desktop-install-btn', 'phone-install-btn', 'preview-install-btn'];
 
         ids.forEach(id => {
@@ -1441,12 +1515,17 @@ on conflict (code) do nothing;</pre>
           if (!btn) return;
           btn.classList.toggle('hidden', installed);
           btn.classList.toggle('ready-highlight', !installed && ready);
+          btn.title = ready
+            ? 'One-click install ready — click to add shortcut'
+            : 'Install app or download shortcut';
         });
 
         const promptBox = document.getElementById('install-prompt-box');
         const httpWarn = document.getElementById('install-http-warning');
+        const webViewWarn = document.getElementById('install-webview-warning');
         if (promptBox) promptBox.classList.toggle('hidden', !ready);
         if (httpWarn) httpWarn.classList.toggle('hidden', isSecureInstallOrigin());
+        if (webViewWarn) webViewWarn.classList.toggle('hidden', !(isInIframe() || isInAppWebView()));
 
         const platform = detectPlatform();
         document.querySelectorAll('[data-os-card]').forEach(card => {
@@ -1458,27 +1537,136 @@ on conflict (code) do nothing;</pre>
         });
       }
 
+      async function checkImagePng(path) {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (!res.ok) return { ok: false, detail: `Missing (HTTP ${res.status})` };
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (!ct.includes('image/png')) return { ok: false, detail: 'Not a PNG (HTML redirect?)' };
+          return { ok: true, detail: 'OK' };
+        } catch {
+          return { ok: false, detail: 'Unreachable' };
+        }
+      }
+
+      async function checkManifestJson(path) {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (!res.ok) return { ok: false, detail: `Missing (HTTP ${res.status})` };
+          const text = await res.text();
+          const data = JSON.parse(text);
+          if (!data || !data.name || !Array.isArray(data.icons)) {
+            return { ok: false, detail: 'Invalid manifest fields' };
+          }
+          return { ok: true, detail: 'OK' };
+        } catch {
+          return { ok: false, detail: 'Missing or invalid JSON' };
+        }
+      }
+
+      async function runInstallDiagnostics() {
+        const listEl = document.getElementById('diag-list');
+        const summaryEl = document.getElementById('diag-summary');
+        const boxEl = document.getElementById('install-diagnostics');
+        if (!listEl || !summaryEl || !boxEl) return;
+
+        const secure = isSecureInstallOrigin();
+        const ready = Boolean(getDeferredPrompt());
+        boxEl.classList.toggle('hidden', ready);
+        if (ready) return;
+
+        summaryEl.textContent = 'Checking...';
+        const checks = [
+          { label: 'HTTPS / localhost', ok: secure, detail: secure ? 'OK' : `Current: ${location.protocol}` },
+        ];
+
+        if (!secure) {
+          checks.push(
+            { label: 'manifest.json', ok: false, detail: 'Deploy to Netlify HTTPS' },
+            { label: 'sw.js (Service Worker)', ok: false, detail: 'Deploy to Netlify HTTPS' },
+            { label: 'icon-192.png', ok: false, detail: 'Required for one-tap install' },
+            { label: 'icon-512.png', ok: false, detail: 'Required for one-tap install' }
+          );
+        } else {
+          const [manifestRes, icon192Res, icon512Res] = await Promise.all([
+            checkManifestJson('./manifest.json'),
+            checkImagePng('./icon-192.png'),
+            checkImagePng('./icon-512.png'),
+          ]);
+
+          let swOk = false;
+          let swDetail = 'Not supported';
+          if ('serviceWorker' in navigator) {
+            try {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              swOk = regs.length > 0;
+              swDetail = swOk ? 'Active' : 'Not registered yet (reload)';
+            } catch {
+              swDetail = 'Blocked';
+            }
+          }
+
+          checks.push(
+            { label: 'manifest.json', ok: manifestRes.ok, detail: manifestRes.detail },
+            { label: 'sw.js (Service Worker)', ok: swOk, detail: swDetail },
+            { label: 'icon-192.png', ok: icon192Res.ok, detail: icon192Res.detail },
+            { label: 'icon-512.png', ok: icon512Res.ok, detail: icon512Res.detail }
+          );
+        }
+
+        const missingCount = checks.filter(c => !c.ok).length;
+        const platform = detectPlatform();
+
+        if (missingCount === 0 && platform === 'ios') {
+          summaryEl.textContent = 'Files OK · iOS requires Share menu';
+          summaryEl.style.color = 'var(--accent)';
+        } else if (missingCount === 0) {
+          summaryEl.textContent = 'Files OK · Use browser menu below';
+          summaryEl.style.color = 'var(--add-text)';
+        } else {
+          summaryEl.textContent = `${missingCount} issue${missingCount === 1 ? '' : 's'} found`;
+          summaryEl.style.color = 'var(--badge-out-text)';
+        }
+
+        listEl.innerHTML = checks.map(c => {
+          const icon = c.ok ? '✓' : '✕';
+          const color = c.ok ? 'var(--add-text)' : 'var(--badge-out-text)';
+          return `
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <span class="flex items-center gap-1.5 min-w-0 truncate" style="color: var(--text-primary);">
+                <span class="font-bold shrink-0" style="color: ${color};">${icon}</span>
+                <span class="font-mono-num truncate">${esc(c.label)}</span>
+              </span>
+              <span class="text-[10px] font-semibold shrink-0" style="color: ${color};">${esc(c.detail)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
       async function handleInstallTrigger() {
         if (isStandaloneMode()) {
           showToast('App is already installed on this device', 'info');
           return;
         }
-        // Trigger native one-click browser prompt immediately when available
-        if (deferredInstallPrompt) {
+        const promptEvent = getDeferredPrompt();
+        if (promptEvent) {
+          // Clear immediately: Chromium install prompt events are strictly single-use
+          setDeferredPrompt(null);
           try {
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              deferredInstallPrompt = null;
-              updateInstallUI();
-              return;
+            await promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            updateInstallUI();
+            if (choice && choice.outcome === 'dismissed') {
+              showToast('Install canceled — tap Install App anytime.', 'info');
             }
-          } catch {
-            // Fall through to showing manual steps modal
+            return;
+          } catch (err) {
+            console.warn('Install prompt error:', err);
           }
         }
         updateInstallUI();
         openModal('install-modal');
+        runInstallDiagnostics();
       }
 
       function registerServiceWorker() {
@@ -1487,6 +1675,41 @@ on conflict (code) do nothing;</pre>
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => {
           console.warn('Service worker registration skipped:', err);
         });
+      }
+
+      function downloadDesktopShortcut(os) {
+        const url = getAppInstallUrl();
+        if (!url || location.protocol === 'file:') {
+          return showToast('Deploy to Netlify first so the shortcut points to your live URL.', 'info');
+        }
+
+        let content = '';
+        let filename = '';
+        let mime = 'text/plain;charset=utf-8';
+
+        if (os === 'windows') {
+          content = `[InternetShortcut]\r\nURL=${url}\r\n`;
+          filename = 'Fleet Container Stock.url';
+        } else {
+          const safeUrl = url
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+          content = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n  <key>URL</key>\n  <string>${safeUrl}</string>\n</dict>\n</plist>\n`;
+          filename = 'Fleet Container Stock.webloc';
+          mime = 'application/x-apple-property-list;charset=utf-8';
+        }
+
+        const blob = new Blob([content], { type: mime });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        showToast(`Downloaded ${filename} — move it to your Desktop.`, 'success');
       }
 
       function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -1549,7 +1772,6 @@ on conflict (code) do nothing;</pre>
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // Top face fill
         ctx.beginPath();
         ctx.moveTo(12, 3);
         ctx.lineTo(20, 7);
@@ -1562,7 +1784,6 @@ on conflict (code) do nothing;</pre>
         ctx.lineWidth = 1.9;
         ctx.stroke();
 
-        // Outer side edges & center seam
         ctx.beginPath();
         ctx.moveTo(20, 7);
         ctx.lineTo(20, 17);
@@ -1584,7 +1805,7 @@ on conflict (code) do nothing;</pre>
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          URL.revokeObjectURL(url);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast(`Downloaded ${filename}`, 'success');
         }, 'image/png');
       }
@@ -2056,8 +2277,7 @@ on conflict (code) do nothing;</pre>
       }
 
       // -------------------------------------------------------------------
-      // 9. PERSISTENT FORM CONTROLLERS (No Listener Leaks / No Typing Wipes)
-      //    Strictly hides quantities & statuses on Phone & Preview modes!
+      // 9. PERSISTENT FORM CONTROLLERS (Strictly hides quantities on Phone)
       // -------------------------------------------------------------------
       function buildFormHTML(mode) {
         const isPhone = mode === 'phone' || mode === 'preview';
@@ -2859,7 +3079,7 @@ on conflict (code) do nothing;</pre>
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('Exported fleet-container-stock.csv', 'success');
       }
 
@@ -2898,7 +3118,6 @@ on conflict (code) do nothing;</pre>
         registerServiceWorker();
         updateInstallUI();
 
-        // Listen for standalone display mode change
         try {
           window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallUI);
         } catch { /* ignore older Safari */ }
@@ -2923,6 +3142,11 @@ on conflict (code) do nothing;</pre>
           btn.addEventListener('click', handleInstallTrigger);
         });
         document.getElementById('btn-install-now')?.addEventListener('click', handleInstallTrigger);
+
+        // Direct PC Desktop Shortcut downloads (.url / .webloc)
+        document.querySelectorAll('[data-dl-shortcut]').forEach(btn => {
+          btn.addEventListener('click', () => downloadDesktopShortcut(btn.dataset.dlShortcut));
+        });
 
         // Copy Phone URL inside Install Modal
         document.getElementById('btn-copy-phone-url')?.addEventListener('click', async () => {
