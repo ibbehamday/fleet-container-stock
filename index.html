@@ -1283,6 +1283,13 @@ on conflict (code) do nothing;</pre>
 
       const MAX_QTY = 999999;
 
+      // ===================================================================
+      // >>> ADD YOUR SUPABASE URL & ANON PUBLIC KEY HERE <<<
+      // Every PC, phone, and installed PWA will auto-connect to this project.
+      // ===================================================================
+      const DEFAULT_SB_URL = 'https://pfmnvpghphbyoyrcbaiz.supabase.co';
+      const DEFAULT_SB_KEY = 'sb_publishable_qqAKXQGo4K6uKLR0T6Rj1g_cZJrOJ_-';
+
       const SEED_ITEMS = [
         { id: 'fc-01', code: '20GP-STD', name: '20ft Standard Dry Container', category: 'Dry', quantity: 24, low_threshold: 8 },
         { id: 'fc-02', code: '40GP-STD', name: '40ft Standard Dry Container', category: 'Dry', quantity: 18, low_threshold: 6 },
@@ -1312,6 +1319,7 @@ on conflict (code) do nothing;</pre>
       let tableSearch = '';
       let sortBy = 'code';
       let lastFlashedId = '';
+      let flashTimer = null;
       let pendingConfirmCallback = null;
       let itemModalSource = 'Desktop';
       let isSavingItem = false;
@@ -1363,6 +1371,21 @@ on conflict (code) do nothing;</pre>
           const r = (Math.random() * 16) | 0;
           return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
         });
+      }
+
+      function parseStrictWholeInt(raw) {
+        const s = String(raw ?? '').trim();
+        if (!/^\d+$/.test(s)) return NaN;
+        const n = Number(s);
+        return Number.isSafeInteger(n) ? n : NaN;
+      }
+
+      function getDefaultSbConfig() {
+        const url = String(DEFAULT_SB_URL || '').trim();
+        const key = String(DEFAULT_SB_KEY || '').trim();
+        const hasRealUrl = isValidHttpUrl(url) && !url.includes('YOUR-PROJECT-ID');
+        const hasRealKey = key.length >= 16 && !key.includes('YOUR_SUPABASE_');
+        return hasRealUrl && hasRealKey ? { url, key } : null;
       }
 
       function normalizeItem(r) {
@@ -1598,9 +1621,17 @@ on conflict (code) do nothing;</pre>
           let swDetail = 'Not supported';
           if ('serviceWorker' in navigator) {
             try {
+              const baseScope = new URL('./', location.href).href;
               const regs = await navigator.serviceWorker.getRegistrations();
-              swOk = regs.length > 0;
-              swDetail = swOk ? 'Active' : 'Not registered yet (reload)';
+              const activeMatch = regs.find(r => r.scope === baseScope && Boolean(r.active));
+              swOk = Boolean(activeMatch);
+              if (swOk) {
+                swDetail = 'Active';
+              } else if (regs.some(r => r.scope === baseScope)) {
+                swDetail = 'Installing (reload page)';
+              } else {
+                swDetail = 'Not registered yet (reload)';
+              }
             } catch {
               swDetail = 'Blocked';
             }
@@ -1950,6 +1981,12 @@ on conflict (code) do nothing;</pre>
         const discBtn = document.getElementById('btn-sb-disconnect');
         const bannerDismissed = sessionStorage.getItem(SS_BANNER) === '1';
 
+        document.querySelectorAll('.conn-status-dot').forEach(dot => {
+          dot.style.background = isLive ? 'var(--add-bg)' : 'var(--row-low-border)';
+          dot.style.boxShadow = isLive ? '0 0 0 4px var(--add-soft)' : '0 0 0 4px var(--badge-low-bg)';
+          dot.title = isLive ? 'Supabase Live' : 'Demo Mode — saved on this device only';
+        });
+
         if (isLive) {
           if (badge) {
             badge.style.background = 'var(--add-soft)';
@@ -2056,8 +2093,12 @@ on conflict (code) do nothing;</pre>
       }
 
       async function initBackend() {
-        const url = (localStorage.getItem(LS_SB_URL) || '').trim();
-        const key = (localStorage.getItem(LS_SB_KEY) || '').trim();
+        const storedUrl = (localStorage.getItem(LS_SB_URL) || '').trim();
+        const storedKey = (localStorage.getItem(LS_SB_KEY) || '').trim();
+        const def = getDefaultSbConfig();
+
+        const url = storedUrl && storedKey ? storedUrl : (def ? def.url : '');
+        const key = storedUrl && storedKey ? storedKey : (def ? def.key : '');
 
         if (url && key && window.supabase && typeof window.supabase.createClient === 'function') {
           try {
@@ -2076,9 +2117,7 @@ on conflict (code) do nothing;</pre>
             updateConnUI();
             loadDemo();
             renderDataViews();
-            if (!document.body.classList.contains('force-phone')) {
-              showToast('Could not reach Supabase — using Demo Mode', 'error');
-            }
+            showToast('Could not reach Supabase — running locally (not synced)', 'error');
             return;
           }
         }
@@ -2228,6 +2267,7 @@ on conflict (code) do nothing;</pre>
           if (id) {
             const { error } = await supabaseClient.from('stock_items').update(payload).eq('id', id);
             if (error) return { ok: false, error: error.message };
+            lastFlashedId = id;
             await fetchSupabase();
             return { ok: true, code: cleanCode, name: cleanName, isNew: false };
           } else {
@@ -2237,7 +2277,10 @@ on conflict (code) do nothing;</pre>
               .select('id')
               .single();
             if (error) return { ok: false, error: error.message };
-            if (data?.id) selectedItemId = data.id;
+            if (data?.id) {
+              selectedItemId = data.id;
+              lastFlashedId = data.id;
+            }
             await fetchSupabase();
             return { ok: true, code: cleanCode, name: cleanName, isNew: true };
           }
@@ -2246,6 +2289,7 @@ on conflict (code) do nothing;</pre>
         if (id) {
           const idx = items.findIndex(i => i.id === id);
           if (idx !== -1) items[idx] = { ...items[idx], ...payload };
+          lastFlashedId = id;
           saveDemo();
           renderDataViews();
           return { ok: true, code: cleanCode, name: cleanName, isNew: false };
@@ -2293,14 +2337,16 @@ on conflict (code) do nothing;</pre>
                   ${isPhone ? 'Search container & adjust stock' : 'Select container to add or deduct units'}
                 </p>
               </div>
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--add-bg); box-shadow: 0 0 0 4px var(--add-soft);"></span>
+              <span class="conn-status-dot w-2.5 h-2.5 rounded-full shrink-0"
+                    title="Checking connection..."
+                    style="background: var(--row-low-border); box-shadow: 0 0 0 4px var(--badge-low-bg);"></span>
             </div>
 
             <!-- STEP 1: Searchable Typeahead Combobox -->
             <div class="space-y-2 min-w-0">
               <div class="flex items-center justify-between gap-2 min-w-0">
                 <label for="${p}-search" class="text-[11px] font-bold uppercase tracking-wider truncate" style="color: var(--text-secondary);">
-                  1. Select Container Stock
+1. Select Container Stock
                 </label>
                 ${isPhone ? `
                   <button type="button" id="${p}-new-item-link" class="text-[11px] font-bold shrink-0 cursor-pointer hover:underline"
@@ -2351,7 +2397,7 @@ on conflict (code) do nothing;</pre>
             <!-- STEP 2: Quantity Stepper -->
             <div class="space-y-2 min-w-0">
               <label for="${p}-qty" class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
-                2. Quantity
+2. Quantity
               </label>
               <div class="flex items-center gap-2 w-full min-w-0">
                 <button type="button" data-step="-1" class="btn-step ghost-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl text-xl font-bold flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
@@ -2399,7 +2445,7 @@ on conflict (code) do nothing;</pre>
             <!-- STEP 3: Action Buttons -->
             <div class="space-y-2.5 pt-1 min-w-0">
               <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">
-                3. Apply Update
+3. Apply Update
               </div>
               <div class="grid ${isPhone ? 'grid-cols-1 gap-2.5' : 'grid-cols-2 gap-2.5'} w-full min-w-0">
                 <button type="button" data-action="add" data-source="${isPhone ? 'Phone' : 'Desktop'}"
@@ -2463,7 +2509,7 @@ on conflict (code) do nothing;</pre>
         function updatePreviewBox() {
           if (isPhone || !curQtyEl || !afterAddEl || !afterMinusEl) return;
           const sel = items.find(i => i.id === selectedItemId);
-          const raw = parseInt(qtyInput.value, 10);
+          const raw = parseStrictWholeInt(qtyInput.value);
           if (!sel) {
             curQtyEl.textContent = '—';
             afterAddEl.textContent = '—';
@@ -2472,8 +2518,8 @@ on conflict (code) do nothing;</pre>
           }
           curQtyEl.textContent = sel.quantity;
           if (!Number.isInteger(raw) || raw < 1) {
-            afterAddEl.textContent = 'Enter qty ≥ 1';
-            afterMinusEl.textContent = 'Enter qty ≥ 1';
+            afterAddEl.textContent = 'Enter whole qty ≥ 1';
+            afterMinusEl.textContent = 'Enter whole qty ≥ 1';
             return;
           }
           afterAddEl.textContent = `${sel.quantity} → ${sel.quantity + raw}`;
@@ -2660,7 +2706,7 @@ on conflict (code) do nothing;</pre>
         card.querySelectorAll('.btn-step').forEach(btn => {
           btn.addEventListener('click', () => {
             const step = parseInt(btn.dataset.step, 10);
-            const cur = parseInt(qtyInput.value, 10);
+            const cur = parseStrictWholeInt(qtyInput.value);
             const base = Number.isInteger(cur) && cur >= 1 ? cur : (step > 0 ? 0 : 1);
             qtyInput.value = String(Math.max(1, Math.min(MAX_QTY, base + step)));
             updatePreviewBox();
@@ -2675,7 +2721,7 @@ on conflict (code) do nothing;</pre>
         });
 
         qtyInput.addEventListener('input', () => {
-          const val = parseInt(qtyInput.value, 10);
+          const val = parseStrictWholeInt(qtyInput.value);
           if (Number.isInteger(val) && val > MAX_QTY) {
             qtyInput.value = String(MAX_QTY);
           }
@@ -2688,7 +2734,7 @@ on conflict (code) do nothing;</pre>
 
             const action = btn.dataset.action;
             const source = btn.dataset.source;
-            const amount = parseInt(qtyInput.value, 10);
+            const amount = parseStrictWholeInt(qtyInput.value);
             const note = noteInput.value.trim();
 
             if (!selectedItemId) {
@@ -2717,11 +2763,12 @@ on conflict (code) do nothing;</pre>
               }
 
               const verb = delta > 0 ? `Added +${amount} to` : `Removed ${amount} from`;
+              const syncTag = isLive ? '' : ' (local only)';
               const msg = source === 'Phone'
-                ? `${verb} ${res.item.code}`
-                : `${verb} ${res.item.code} (New total: ${res.newQty})`;
+                ? `${verb} ${res.item.code}${syncTag}`
+                : `${verb} ${res.item.code} (New total: ${res.newQty})${syncTag}`;
 
-              showToast(msg, delta > 0 ? 'success' : 'info', async () => {
+              showToast(msg, isLive ? (delta > 0 ? 'success' : 'info') : 'info', async () => {
                 const undoRes = await adjustStock(res.item.id, -delta, 'Undo adjustment', source);
                 if (undoRes.ok) {
                   showToast(`Undid adjustment on ${res.item.code}`, 'info');
@@ -2901,7 +2948,10 @@ on conflict (code) do nothing;</pre>
           `;
         }).join('');
 
-        if (lastFlashedId) setTimeout(() => { lastFlashedId = ''; }, 1200);
+        if (lastFlashedId) {
+          clearTimeout(flashTimer);
+          flashTimer = setTimeout(() => { lastFlashedId = ''; }, 1200);
+        }
 
         tbody.querySelectorAll('tr[data-row-id]').forEach(tr => {
           tr.addEventListener('click', e => {
@@ -2945,6 +2995,7 @@ on conflict (code) do nothing;</pre>
 
         tbody.innerHTML = logs.slice(0, 12).map(log => {
           const isAdd = Number(log.delta) > 0;
+          const safeNewQty = Number.isFinite(Number(log.new_quantity)) ? Number(log.new_quantity) : 0;
           const badge = isAdd
             ? `<span class="font-mono-num font-bold px-2 py-0.5 rounded-full border" style="background: var(--add-soft); color: var(--add-text); border-color: var(--add-border);">+${log.delta}</span>`
             : `<span class="font-mono-num font-bold px-2 py-0.5 rounded-full border" style="background: var(--minus-soft); color: var(--minus-text); border-color: var(--minus-border);">${log.delta}</span>`;
@@ -2956,7 +3007,7 @@ on conflict (code) do nothing;</pre>
                 <span class="ml-1" style="color: var(--text-secondary);">${esc(log.item_name)}</span>
               </td>
               <td class="py-2.5 px-3 text-right whitespace-nowrap">${badge}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num font-bold">${Number(log.new_quantity) ?? 0}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold">${safeNewQty}</td>
               <td class="py-2.5 px-3 hidden sm:table-cell" style="color: var(--text-muted);">${esc(log.source || 'Desktop')}</td>
               <td class="py-2.5 pl-3 pr-5 truncate max-w-[160px]" style="color: var(--text-secondary);" title="${esc(log.note || '')}">${esc(log.note || '—')}</td>
             </tr>
@@ -3203,8 +3254,9 @@ on conflict (code) do nothing;</pre>
         document.getElementById('btn-export-csv')?.addEventListener('click', exportCSV);
         document.getElementById('btn-open-setup')?.addEventListener('click', () => {
           try {
-            document.getElementById('sb-url').value = localStorage.getItem(LS_SB_URL) || '';
-            document.getElementById('sb-key').value = localStorage.getItem(LS_SB_KEY) || '';
+            const def = getDefaultSbConfig();
+            document.getElementById('sb-url').value = localStorage.getItem(LS_SB_URL) || (def ? def.url : '');
+            document.getElementById('sb-key').value = localStorage.getItem(LS_SB_KEY) || (def ? def.key : '');
           } catch { /* ignore */ }
           document.getElementById('sb-error').classList.add('hidden');
           switchSetupTab('conn');
@@ -3308,16 +3360,16 @@ on conflict (code) do nothing;</pre>
 
           const rawQty = document.getElementById('item-qty').value.trim();
           const rawLow = document.getElementById('item-low').value.trim();
-          const qty = rawQty === '' ? 0 : parseInt(rawQty, 10);
-          const low = rawLow === '' ? 5 : parseInt(rawLow, 10);
+          const qty = rawQty === '' ? 0 : parseStrictWholeInt(rawQty);
+          const low = rawLow === '' ? 5 : parseStrictWholeInt(rawLow);
 
           if (!Number.isInteger(qty) || qty < 0 || qty > MAX_QTY) {
-            err.textContent = `Enter a valid quantity between 0 and ${MAX_QTY}.`;
+            err.textContent = `Enter a valid whole number quantity between 0 and ${MAX_QTY}.`;
             err.classList.remove('hidden');
             return;
           }
           if (!Number.isInteger(low) || low < 0 || low > MAX_QTY) {
-            err.textContent = `Enter a valid low stock alert between 0 and ${MAX_QTY}.`;
+            err.textContent = `Enter a valid whole number low stock alert between 0 and ${MAX_QTY}.`;
             err.classList.remove('hidden');
             return;
           }
@@ -3341,10 +3393,11 @@ on conflict (code) do nothing;</pre>
               return;
             }
             closeModal('item-modal');
+            const syncTag = isLive ? '' : ' (local only — not synced)';
             const msg = itemModalSource === 'Phone'
-              ? `Added new item ${res.code}`
-              : (res.isNew ? `Added ${res.code} — ${res.name}` : `Updated ${res.code}`);
-            showToast(msg, 'success');
+              ? `Added new item ${res.code}${syncTag}`
+              : (res.isNew ? `Added ${res.code} — ${res.name}${syncTag}` : `Updated ${res.code}${syncTag}`);
+            showToast(msg, isLive ? 'success' : 'info');
           } finally {
             saveBtn.disabled = false;
             saveBtn.textContent = 'Save Item';
@@ -3398,7 +3451,11 @@ on conflict (code) do nothing;</pre>
           updateConnUI();
           loadDemo();
           renderDataViews();
-          showToast('Switched back to Demo Mode', 'info');
+          const def = getDefaultSbConfig();
+          showToast(
+            def ? 'Demo Mode for this session (reload reconnects to default Supabase)' : 'Switched back to Demo Mode',
+            'info'
+          );
         });
 
         document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
@@ -3433,6 +3490,20 @@ on conflict (code) do nothing;</pre>
           }
           if (e.key === LS_THEME && e.newValue) {
             applyTheme(e.newValue);
+          }
+        });
+
+        // Re-sync when mobile browser wakes from background or network returns
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && isLive && supabaseClient) {
+            fetchSupabase().catch(err => console.warn('Resume sync error:', err));
+          }
+        });
+
+        window.addEventListener('online', () => {
+          if (isLive && supabaseClient) {
+            fetchSupabase().catch(err => console.warn('Reconnect sync error:', err));
+            subscribeRealtime();
           }
         });
 
